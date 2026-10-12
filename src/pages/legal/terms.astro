@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Terms of Service — Velto"
+  description="Velto's terms of service for the velto.id website."
+>
+  <section class="section legal-hero">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="legal-meta">Effective date: This document will be dated when formally reviewed and published. Last updated: {year}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <div class="prose">
+        <p class="legal-notice">
+          These terms apply to your use of the <a href="https://velto.id">velto.id</a> website. Velto is an early-stage software startup. Our products and services are under development and are not yet commercially available.
+        </p>
+
+        <h2>Use of this website</h2>
+        <p>
+          By accessing velto.id, you agree to use this website for lawful purposes only. You may not use this website to:
+        </p>
+        <ul>
+          <li>Engage in any unlawful activity</li>
+          <li>Attempt to gain unauthorized access to any part of the website or our systems</li>
+          <li>Transmit harmful, offensive, or disruptive content</li>
+          <li>Scrape, copy, or reproduce content without permission</li>
+        </ul>
+
+        <h2>Intellectual property</h2>
+        <p>
+          The Velto name, logo, and website content are the property of Velto. You may not use our brand assets, copy our product names, or reproduce substantial portions of our website content without written permission.
+        </p>
+
+        <h2>Product and service availability</h2>
+        <p>
+          Velto POS and WPDash are currently in development. Nothing on this website constitutes an offer of a commercially available product or service. No binding commitments are made regarding features, availability dates, or pricing.
+        </p>
+
+        <h2>Accuracy of information</h2>
+        <p>
+          We make reasonable efforts to ensure the information on this website is accurate and up to date. However, given our development stage, some information may change. We do not warrant that the website is free of errors or omissions.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          This website may link to external websites, including product domains such as pos.velto.id and wpdash.velto.id. These are separate properties. Velto is not responsible for the content of external websites.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the maximum extent permitted by law, Velto shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website. The website is provided "as is" without warranties of any kind.
+        </p>
+
+        <h2>Changes to these terms</h2>
+        <p>
+          We may update these terms as our services evolve. Continued use of the website after updates constitutes acceptance of the revised terms. Material changes will be reflected in an updated effective date.
+        </p>
+
+        <h2>Governing law</h2>
+        <p>
+          These terms are governed by applicable law in the jurisdiction in which Velto operates. Specific jurisdictional details will be added when formally reviewed and published.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          For questions about these terms, contact us through the <a href="/company/contact/">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); padding-bottom: 2rem; }
+  h1 { font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; margin: 0.5rem 0 0 0; }
+  .legal-meta { font-size: 0.875rem; color: #94A3B8; margin: 0; }
+  .legal-content { max-width: 72ch; margin: 0 auto; }
+  .legal-notice { background: #F5F8FF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.25rem; font-size: 0.9375rem !important; color: #64748B !important; }
+</style>

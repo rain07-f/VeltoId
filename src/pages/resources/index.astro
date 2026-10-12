@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getRecentPosts } from '../../lib/wordpress';
+
+const posts = await getRecentPosts(6);
+---
+
+<BaseLayout
+  title="Resources — Notes and Updates from Velto"
+  description="Ideas, updates, and thinking from the Velto team as we build a modular business software ecosystem."
+>
+  <section class="section resources-hero">
+    <div class="container">
+      <p class="eyebrow">Ideas and Updates</p>
+      <h1>Resources from the Velto team.</h1>
+      <p class="resources-hero__body">
+        Thinking, updates, and perspectives from the team building Velto. We write about the problems we're solving, the decisions we're making, and the direction we're heading.
+      </p>
+      <a href="/blog/" class="btn btn-primary" id="resources-blog-link">Browse the Blog</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="recent-posts-heading">
+    <div class="container">
+      <h2 id="recent-posts-heading" class="sr-only">Recent articles</h2>
+      {posts.length > 0 ? (
+        <div class="resources-grid">
+          {posts.map((post) => (
+            <ResourceCard
+              title={post.title}
+              excerpt={post.excerpt}
+              category={post.categories[0]}
+              date={post.date}
+              slug={post.slug}
+              imageUrl={post.imageUrl}
+              imageAlt={post.imageAlt}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="resources-empty">
+          <p class="resources-empty__title">Articles coming soon.</p>
+          <p>The Velto team is working on the first published articles. Check back soon.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CTASection
+    headline="Stay informed about Velto's progress."
+    body="We publish updates as our products and platform develop. Reach out if you have questions or want to follow along."
+    primaryCta={{ label: 'Contact Us', href: '/company/contact/' }}
+    secondaryCta={{ label: 'Visit the Blog', href: '/blog/' }}
+    variant="soft"
+  />
+</BaseLayout>
+
+<style>
+  .resources-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); }
+
+  h1 { font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; line-height: 1.15; margin: 0.5rem 0; }
+
+  .resources-hero__body { font-size: 1.125rem; color: #64748B; line-height: 1.7; max-width: 50ch; margin: 0 0 1rem 0; }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) { .resources-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .resources-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .resources-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border: 1.5px dashed #E2E8F0;
+    border-radius: 16px;
+  }
+
+  .resources-empty__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #14264D;
+    margin-bottom: 0.5rem;
+  }
+
+  .resources-empty p { color: #94A3B8; margin: 0; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+</style>

@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoadmapStatus from '../../components/RoadmapStatus.astro';
+import CTASection from '../../components/CTASection.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="WPDash — WordPress Monitoring in Development"
+  description="WPDash is being developed to help website owners monitor and manage the health and security of their WordPress websites. Currently in development."
+>
+
+  <section class="wpdash-hero section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/products/">Products</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">WPDash</li>
+        </ol>
+      </nav>
+
+      <div class="wpdash-hero__content">
+        <div class="wpdash-hero__badge-row">
+          <RoadmapStatus status="in-development" />
+        </div>
+        <h1>Building a clearer view of WordPress website health.</h1>
+        <p class="wpdash-hero__body">
+          WPDash is being developed as a monitoring and maintenance dashboard for WordPress websites. The goal is to give website owners and agencies a structured way to track and manage the health of their sites.
+        </p>
+        <div class="wpdash-hero__actions">
+          <a href="https://wpdash.velto.id" class="btn btn-primary" target="_blank" rel="noopener noreferrer" id="wpdash-explore-btn">
+            Visit wpdash.velto.id
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="/company/contact/" class="btn btn-secondary" id="wpdash-contact-btn">Contact Us About WPDash</a>
+        </div>
+        <p class="wpdash-availability-note">
+          WPDash is in active development and is not yet generally available.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interface Preview -->
+  <section class="section section--preview" aria-label="WPDash Interface Preview">
+    <div class="container">
+      <div class="product-preview-wrapper">
+        <div class="mockup-frame">
+          <div class="mockup-bar">
+            <div class="mockup-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-address" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <rect x="2" y="5" width="8" height="6" rx="1" stroke="#64748B" stroke-width="1.2"/>
+                <path d="M4 5V3.5C4 2.4 4.9 1.5 6 1.5C7.1 1.5 8 2.4 8 3.5V5" stroke="#64748B" stroke-width="1.2"/>
+              </svg>
+              <span>wpdash.velto.id/dashboard</span>
+            </div>
+            <span class="mockup-tag mockup-tag--dev">In Development</span>
+          </div>
+          <picture>
+            <source srcset="/images/products/wpdash-dashboard.webp" type="image/webp" />
+            <img
+              src="/images/products/wpdash-dashboard.png"
+              alt="WPDash Executive Overview dashboard interface showing WordPress fleet health, security score, and site monitoring metrics"
+              width="980"
+              height="499"
+              loading="lazy"
+              decoding="async"
+              class="dashboard-screenshot"
+            />
+          </picture>
+        </div>
+        <p class="preview-caption">
+          <strong>WPDash Preview</strong> — Executive Overview interface under active development. Metrics and telemetry reflect intended system architecture.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Product Vision -->
+  <section class="section" aria-labelledby="wpdash-vision-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What We're Building"
+        headline="A structured view of WordPress site health."
+        align="left"
+      />
+      <div class="wpdash-features">
+        <div class="wpdash-feature">
+          <div class="wpdash-feature__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <line x1="3" y1="9" x2="21" y2="9" stroke="#245BE8" stroke-width="1.5"/>
+              <path d="M7 14L10 12L13 14.5L17 11" stroke="#245BE8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="7" y="17" width="10" height="1.5" rx="0.75" fill="#245BE8" opacity="0.3"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Website monitoring</h3>
+            <p>Track the operational status of WordPress websites and receive visibility into site availability and performance indicators.</p>
+          </div>
+        </div>
+
+        <div class="wpdash-feature">
+          <div class="wpdash-feature__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <path d="M12 7V12L15 15" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Maintenance tracking</h3>
+            <p>Visibility into plugin versions, core updates, and maintenance tasks — organized in a single dashboard rather than across multiple admin panels.</p>
+          </div>
+        </div>
+
+        <div class="wpdash-feature">
+          <div class="wpdash-feature__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L4 7V12C4 16.4 7.5 20.5 12 22C16.5 20.5 20 16.4 20 12V7L12 3Z" stroke="#245BE8" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+              <path d="M9 12L11 14L15 10" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Security visibility</h3>
+            <p>A structured view of security-relevant information to help website owners and agencies understand the current state of their sites.</p>
+          </div>
+        </div>
+
+        <div class="wpdash-feature">
+          <div class="wpdash-feature__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none" opacity="0.4"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Multi-site management</h3>
+            <p>Designed with agencies and teams in mind — manage visibility across multiple WordPress installations from a single interface.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wpdash-disclaimer">
+        <p>
+          The capabilities listed above represent the intended direction for WPDash. WPDash does not currently guarantee security outcomes, automatic remediation, malware elimination, or specific uptime coverage. These descriptions reflect the development roadmap, not verified product capabilities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="section section--soft" aria-labelledby="wpdash-status-heading">
+    <div class="container">
+      <div class="wpdash-status">
+        <h2 id="wpdash-status-heading">Development status.</h2>
+        <p>
+          WPDash is actively in development. The core monitoring infrastructure is being built. We are focused on establishing reliable data collection and a clear, actionable dashboard interface before expanding to additional features.
+        </p>
+        <p>
+          We are not accepting general user signups at this time. If you are interested in WPDash — particularly if you manage multiple WordPress websites or operate a web agency — we'd like to hear from you.
+        </p>
+        <a href="/company/contact/" class="btn btn-primary" id="wpdash-status-contact">Get in Touch About WPDash</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Managing multiple WordPress sites?"
+    body="WPDash is being built with web agencies and multi-site operators in mind. Reach out if this sounds relevant to your context."
+    primaryCta={{ label: 'Contact Us', href: '/company/contact/' }}
+    secondaryCta={{ label: 'All Products', href: '/products/' }}
+    variant="blue"
+  />
+
+</BaseLayout>
+
+<style>
+  .wpdash-hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 1.5rem 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: #94A3B8;
+  }
+
+  .breadcrumb a {
+    color: #64748B;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .breadcrumb a:hover { color: #245BE8; }
+
+  .wpdash-hero__content {
+    max-width: 56ch;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .wpdash-hero__body {
+    font-size: 1.125rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .wpdash-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .wpdash-availability-note {
+    font-size: 0.8125rem;
+    color: #94A3B8;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .wpdash-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .wpdash-features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .wpdash-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+  }
+
+  .wpdash-feature__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #EAF2FF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wpdash-feature h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0 0 0.375rem 0;
+  }
+
+  .wpdash-feature p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .wpdash-disclaimer {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+  }
+
+  .wpdash-disclaimer p {
+    font-size: 0.875rem;
+    color: #78350F;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .section--soft { background: #F5F8FF; }
+
+  .wpdash-status {
+    max-width: 56ch;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+  }
+
+  .wpdash-status p {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+</style>

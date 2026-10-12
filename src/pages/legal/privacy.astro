@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Privacy Policy — Velto"
+  description="Velto's privacy policy: how we handle information collected through the velto.id website."
+>
+  <section class="section legal-hero">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Effective date: This document will be dated when formally reviewed and published. Last updated: {year}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-content">
+      <div class="prose">
+        <p class="legal-notice">
+          This privacy policy describes how Velto collects, uses, and handles information in connection with the <a href="https://velto.id">velto.id</a> website. Velto is an early-stage software startup and this policy reflects the current state of the website.
+        </p>
+
+        <h2>Information we collect</h2>
+        <p>
+          The velto.id website is primarily an informational website with no user account system. We may collect the following limited information:
+        </p>
+        <ul>
+          <li><strong>Contact communications:</strong> If you email us directly, we receive the information you include in your message, including your email address and any content you share.</li>
+          <li><strong>Basic usage data:</strong> If we use analytics tools, we may collect anonymized usage data such as page views, browser type, and general geographic region. We do not use this to identify individual visitors.</li>
+          <li><strong>Server logs:</strong> Our hosting infrastructure may record standard server logs including IP addresses, request timestamps, and browser information for operational and security purposes.</li>
+        </ul>
+
+        <h2>How we use information</h2>
+        <p>
+          We use information collected through this website only to:
+        </p>
+        <ul>
+          <li>Respond to direct communications from you</li>
+          <li>Understand how visitors use the website to improve it</li>
+          <li>Maintain the security and operational integrity of the website</li>
+        </ul>
+        <p>
+          We do not sell your information. We do not share it with third parties except as required to operate the website (such as hosting providers) or as required by law.
+        </p>
+
+        <h2>Cookies and tracking</h2>
+        <p>
+          We aim to minimize cookie usage. If we deploy analytics, we prefer privacy-respecting tools. We do not use advertising cookies or cross-site tracking technologies.
+        </p>
+
+        <h2>Third-party services</h2>
+        <p>
+          This website may use the following third-party services, which have their own privacy policies:
+        </p>
+        <ul>
+          <li>Google Fonts — for typography loading</li>
+          <li>Cloudflare — for CDN and hosting infrastructure</li>
+        </ul>
+
+        <h2>Data retention</h2>
+        <p>
+          We retain contact communications for as long as reasonably needed to respond and maintain business records. Server logs are retained according to our hosting provider's standard policies.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          You may contact us to request access to, correction of, or deletion of personal information we hold about you. We will respond to reasonable requests within a reasonable timeframe.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          This policy may be updated as Velto's services and data practices evolve. Material changes will be reflected in an updated effective date. We encourage you to review this policy periodically.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          For questions about this privacy policy, contact us through the <a href="/company/contact/">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); padding-bottom: 2rem; }
+  h1 { font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; margin: 0.5rem 0 0 0; }
+  .legal-meta { font-size: 0.875rem; color: #94A3B8; margin: 0; }
+  .legal-content { max-width: 72ch; margin: 0 auto; }
+  .legal-notice { background: #F5F8FF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 1rem 1.25rem; font-size: 0.9375rem !important; color: #64748B !important; }
+</style>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="Solutions — Business Contexts Velto is Designing For"
+  description="Velto is designing modular business software for retail operations, food and beverage, and growing multi-outlet businesses. Explore the operational contexts we're building for."
+>
+
+  <section class="section solutions-hero">
+    <div class="container">
+      <p class="eyebrow">Designed Around Business Needs</p>
+      <h1>Different workflows. A shared ambition.</h1>
+      <p class="solutions-hero__body">
+        Velto's products are being designed with specific operational contexts in mind. These are not verified customer segments — they are the real-world business environments that shape our product decisions.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="solutions-grid-heading">
+    <div class="container">
+      <div class="solutions-grid">
+        <SolutionCard
+          title="Retail Operations"
+          description="Retail businesses manage product catalogues, stock levels, cashier operations, and customer transactions — often across multiple touchpoints. Velto POS is being built with these operational realities in mind."
+          icon="retail"
+          href="/solutions/retail/"
+        />
+        <SolutionCard
+          title="Food & Beverage Operations"
+          description="Food and beverage businesses face fast-paced service, perishable inventory, shift-based staffing, and outlet-level reporting. We are designing for this context — where operational clarity matters most."
+          icon="food"
+          href="/solutions/food-and-beverage/"
+        />
+        <SolutionCard
+          title="Growing & Multi-Outlet Businesses"
+          description="As businesses open new outlets, operational visibility becomes harder to maintain. Our modular approach is designed to scale alongside businesses without requiring a complete platform rebuild."
+          icon="multi-outlet"
+          href="/solutions/multi-outlet/"
+        />
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Does your business fit these contexts?"
+    body="If any of these operational contexts are familiar, we'd like to understand your workflows better. Early conversations help shape better products."
+    primaryCta={{ label: 'Get in Touch', href: '/company/contact/' }}
+    secondaryCta={{ label: 'View Products', href: '/products/' }}
+    variant="blue"
+  />
+
+</BaseLayout>
+
+<style>
+  .solutions-hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%);
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0.5rem 0;
+  }
+
+  .solutions-hero__body {
+    font-size: 1.125rem;
+    color: #64748B;
+    line-height: 1.7;
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .solutions-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

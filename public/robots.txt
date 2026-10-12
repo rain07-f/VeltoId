@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://velto.id/sitemap.xml

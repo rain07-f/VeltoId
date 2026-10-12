@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { getPosts, normalizePost } from '../../lib/wordpress';
+
+const page = Number(Astro.url.searchParams.get('page') ?? '1');
+const perPage = 12;
+const { posts, total, totalPages } = await getPosts(page, perPage);
+const normalizedPosts = posts.map(normalizePost);
+---
+
+<BaseLayout
+  title={`Blog${page > 1 ? ` — Page ${page}` : ''} — Velto`}
+  description="Updates, thinking, and perspectives from the Velto team as we build a modular business software ecosystem."
+  noindex={page > 1}
+>
+  <section class="section blog-hero">
+    <div class="container">
+      <p class="eyebrow">Blog</p>
+      <h1>Notes from the journey.</h1>
+      <p class="blog-hero__body">
+        Updates, decisions, and perspectives from the Velto team.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-live="polite">
+    <div class="container">
+      {normalizedPosts.length > 0 ? (
+        <>
+          <div class="blog-grid">
+            {normalizedPosts.map((post) => (
+              <ResourceCard
+                title={post.title}
+                excerpt={post.excerpt}
+                category={post.categories[0]}
+                date={post.date}
+                slug={post.slug}
+                imageUrl={post.imageUrl}
+                imageAlt={post.imageAlt}
+              />
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <nav class="pagination" aria-label="Blog pagination">
+              {page > 1 && (
+                <a href={page === 2 ? '/blog/' : `/blog/?page=${page - 1}`} class="btn btn-secondary pagination__prev" id="blog-prev">
+                  ← Previous
+                </a>
+              )}
+              <span class="pagination__info">
+                Page {page} of {totalPages}
+              </span>
+              {page < totalPages && (
+                <a href={`/blog/?page=${page + 1}`} class="btn btn-secondary pagination__next" id="blog-next">
+                  Next →
+                </a>
+              )}
+            </nav>
+          )}
+        </>
+      ) : (
+        <div class="blog-empty">
+          <div class="blog-empty__icon" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect x="10" y="12" width="36" height="40" rx="3" stroke="#BFDBFE" stroke-width="2" fill="none"/>
+              <line x1="18" y1="22" x2="38" y2="22" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <line x1="18" y1="30" x2="38" y2="30" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <line x1="18" y1="38" x2="28" y2="38" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Articles are on their way.</h2>
+          <p>The Velto blog will be home to updates, thinking, and perspectives from our team. Check back soon.</p>
+          <a href="/" class="btn btn-secondary" id="blog-empty-home">Back to Home</a>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); }
+  h1 { font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; line-height: 1.15; margin: 0.5rem 0; }
+  .blog-hero__body { font-size: 1.125rem; color: #64748B; line-height: 1.7; max-width: 50ch; margin: 0; }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 640px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .pagination__info {
+    font-size: 0.875rem;
+    color: #94A3B8;
+  }
+
+  .blog-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .blog-empty h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+  }
+
+  .blog-empty p {
+    color: #94A3B8;
+    max-width: 38ch;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+export interface Props {
+  title: string;
+  excerpt: string;
+  category?: string;
+  date?: string;
+  slug: string;
+  imageUrl?: string;
+  imageAlt?: string;
+}
+
+const { title, excerpt, category, date, slug, imageUrl, imageAlt } = Astro.props;
+
+function formatDate(dateStr: string): string {
+  try {
+    return new Date(dateStr).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  } catch {
+    return dateStr;
+  }
+}
+---
+
+<article class="resource-card">
+  {imageUrl && (
+    <div class="resource-card__image">
+      <img
+        src={imageUrl}
+        alt={imageAlt ?? title}
+        loading="lazy"
+        decoding="async"
+        width="600"
+        height="340"
+      />
+    </div>
+  )}
+  <div class="resource-card__body">
+    {(category || date) && (
+      <div class="resource-card__meta">
+        {category && <span class="resource-card__category">{category}</span>}
+        {category && date && <span aria-hidden="true">·</span>}
+        {date && <time datetime={date}>{formatDate(date)}</time>}
+      </div>
+    )}
+    <h3>
+      <a href={`/blog/${slug}/`} class="resource-card__title">{title}</a>
+    </h3>
+    <p class="resource-card__excerpt">{excerpt}</p>
+    <a href={`/blog/${slug}/`} class="btn btn-ghost resource-card__cta" id={`blog-read-${slug}`}>
+      Read article
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</article>
+
+<style>
+  .resource-card {
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .resource-card:hover {
+    box-shadow: 0 4px 12px 0 rgb(20 38 77 / 0.08), 0 16px 32px 0 rgb(20 38 77 / 0.06);
+    border-color: #BFDBFE;
+    transform: translateY(-2px);
+  }
+
+  .resource-card__image {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #F5F8FF;
+  }
+
+  .resource-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .resource-card:hover .resource-card__image img {
+    transform: scale(1.03);
+  }
+
+  .resource-card__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    flex: 1;
+  }
+
+  .resource-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #94A3B8;
+  }
+
+  .resource-card__category {
+    font-weight: 600;
+    color: #245BE8;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .resource-card__body h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #14264D;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .resource-card__title {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.15s ease;
+  }
+
+  .resource-card__title:hover {
+    color: #245BE8;
+  }
+
+  .resource-card__excerpt {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .resource-card__cta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+</style>

@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Contact email from environment variable.
+// Set CONTACT_EMAIL in .env before publishing.
+const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
+---
+
+<BaseLayout
+  title="Contact — Get in Touch with Velto"
+  description="Reach out to the Velto team. Whether you're interested in our products, want to follow our development, or have a question, we'd like to hear from you."
+>
+  <section class="section contact-hero">
+    <div class="container">
+      <p class="eyebrow">Get in Touch</p>
+      <h1>We'd like to hear from you.</h1>
+      <p class="contact-hero__body">
+        Whether you're interested in our products, want to share a use case, or simply want to follow our development — reach out. We read every message.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-options-heading">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Primary Contact -->
+        <div class="contact-primary">
+          <h2 id="contact-options-heading">How to reach us.</h2>
+          <p>
+            Velto is an early-stage startup. The best way to get in touch is by email. We typically respond within a few business days.
+          </p>
+
+          {contactEmail ? (
+            <div class="contact-email-card">
+              <div class="contact-email-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="6" width="18" height="13" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+                  <path d="M3 8L12 14L21 8" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-email-card__label">Email us at</p>
+                <a href={`mailto:${contactEmail}`} class="contact-email-card__address" id="contact-email-link">
+                  {contactEmail}
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div class="contact-email-placeholder">
+              <p>
+                Our contact email is being configured. In the meantime, please visit <a href="https://velto.id">velto.id</a> for updates or check back soon.
+              </p>
+            </div>
+          )}
+
+          <div class="contact-topics">
+            <h3>What you can write to us about:</h3>
+            <ul>
+              <li>Questions about Velto POS or WPDash</li>
+              <li>Your business operational context and how our products might fit</li>
+              <li>Partnership or collaboration inquiries</li>
+              <li>Following Velto's development progress</li>
+              <li>Press or startup program inquiries</li>
+              <li>General feedback about our direction</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right side: context cards & collaboration visual -->
+        <div class="contact-context">
+          <div class="contact-image-card">
+            <picture>
+              <source srcset="/images/contact/team-collaboration.webp" type="image/webp" />
+              <img
+                src="/images/contact/team-collaboration.jpg"
+                alt="Engineering and product team collaborating in a modern software workspace"
+                width="600"
+                height="380"
+                loading="lazy"
+                decoding="async"
+                class="contact-image"
+              />
+            </picture>
+            <div class="contact-image-caption">
+              <span>Velto Engineering & Product Collaboration</span>
+            </div>
+          </div>
+
+          <div class="context-card">
+            <h3>About our response time</h3>
+            <p>We are a small, early-stage team. We read every message and aim to respond within a few business days. We do not use automated response systems for initial inquiries.</p>
+          </div>
+
+          <div class="context-card">
+            <h3>A note on current availability</h3>
+            <p>Velto POS and WPDash are not yet commercially available. We cannot accept general onboarding requests at this time. If you reach out, please share your context so we can respond usefully.</p>
+          </div>
+
+          <div class="context-card">
+            <h3>For startup programs</h3>
+            <p>If you are evaluating Velto for a startup program, accelerator, or incubator — we welcome those conversations. Please include your program details in your message.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); }
+
+  h1 { font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; line-height: 1.15; margin: 0.5rem 0; }
+
+  .contact-hero__body { font-size: 1.125rem; color: #64748B; line-height: 1.7; max-width: 50ch; margin: 0; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  h2 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); font-weight: 700; color: #14264D; margin: 0 0 1rem 0; letter-spacing: -0.02em; }
+
+  .contact-primary { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-primary > p { font-size: 1rem; color: #64748B; line-height: 1.7; margin: 0; }
+
+  .contact-email-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: #EAF2FF;
+    border: 1.5px solid #BFDBFE;
+    border-radius: 12px;
+  }
+
+  .contact-email-card__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-email-card__label {
+    font-size: 0.8125rem;
+    color: #64748B;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .contact-email-card__address {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #245BE8;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .contact-email-card__address:hover { color: #14264D; text-decoration: underline; }
+
+  .contact-email-placeholder {
+    padding: 1.25rem;
+    background: #F5F8FF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+  }
+
+  .contact-email-placeholder p { font-size: 0.9375rem; color: #64748B; margin: 0; }
+
+  .contact-topics h3 { font-size: 0.9375rem; font-weight: 700; color: #14264D; margin: 0 0 0.75rem 0; }
+
+  .contact-topics ul {
+    padding-left: 1.25rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+  }
+
+  .contact-topics li { font-size: 0.9375rem; color: #64748B; line-height: 1.5; }
+
+  .contact-context { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .context-card {
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .context-card h3 { font-size: 0.9375rem; font-weight: 700; color: #14264D; margin: 0; }
+
+  .context-card p { font-size: 0.9375rem; color: #64748B; line-height: 1.65; margin: 0; }
+
+  .contact-image-card {
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .contact-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .contact-image-caption {
+    padding: 0.625rem 1rem;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #64748B;
+    line-height: 1.4;
+  }
+</style>

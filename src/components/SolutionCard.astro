@@ -1,0 +1,105 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  icon: 'retail' | 'food' | 'multi-outlet';
+  href: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+---
+
+<article class="solution-card">
+  <div class="solution-card__icon" aria-hidden="true">
+    {icon === 'retail' && (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 10L8 4H24L26 10" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="5" y="10" width="22" height="18" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+        <path d="M12 28V20H20V28" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="16" r="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+        <circle cx="22" cy="16" r="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+      </svg>
+    )}
+    {icon === 'food' && (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 4V14C8 17.3 10.7 20 14 20V28" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 4H8.01M12 4V10M16 4V10" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 4C20 4 24 8 24 12C24 16 20 18 20 18V28" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="6" y1="28" x2="26" y2="28" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    )}
+    {icon === 'multi-outlet' && (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="16" width="10" height="12" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+        <rect x="19" y="16" width="10" height="12" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+        <rect x="11" y="4" width="10" height="12" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+        <line x1="16" y1="16" x2="8" y2="16" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="24" y2="16" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    )}
+  </div>
+  <div class="solution-card__content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a href={href} class="btn btn-ghost solution-cta" id={`solution-${icon}`}>
+      Explore use case
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</article>
+
+<style>
+  .solution-card {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .solution-card:hover {
+    box-shadow: 0 4px 12px 0 rgb(20 38 77 / 0.08), 0 16px 32px 0 rgb(20 38 77 / 0.06);
+    border-color: #BFDBFE;
+    transform: translateY(-2px);
+  }
+
+  .solution-card__icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #EAF2FF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .solution-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .solution-card__content h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .solution-card__content p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .solution-cta {
+    margin-top: 0.25rem;
+  }
+</style>

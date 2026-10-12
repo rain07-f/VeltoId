@@ -1,0 +1,1227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SolutionCard from '../components/SolutionCard.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { getRecentPosts, normalizePost } from '../lib/wordpress';
+
+const recentPosts = await getRecentPosts(3);
+---
+
+<BaseLayout
+  title="Velto — Building a Modular Business Software Ecosystem"
+  description="Velto is an early-stage software startup developing a modular business software ecosystem. Explore Velto POS and WPDash — products built with a long-term vision for more connected business operations."
+>
+
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <section class="hero section" aria-labelledby="hero-headline" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left: Text -->
+        <div class="hero-text">
+          <p class="eyebrow">Building a Connected Business Platform</p>
+          <h1 id="hero-headline">Building a better way to run business.</h1>
+          <p class="hero-body">
+            Velto is developing a modular business software ecosystem designed to bring essential workflows closer together and help businesses work toward smarter operations.
+          </p>
+          <div class="hero-actions">
+            <a href="#vision" class="btn btn-primary" id="hero-cta-primary">
+              Explore Our Vision
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M7 11.5L3.5 8M7 11.5L10.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#products" class="btn btn-secondary" id="hero-cta-secondary">
+              Meet the Products
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Primary Hero Visual — Velto POS Screenshot -->
+        <div class="hero-visual">
+          <div class="mockup-frame">
+            <div class="mockup-bar">
+              <div class="mockup-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mockup-address" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <rect x="2" y="5" width="8" height="6" rx="1" stroke="#64748B" stroke-width="1.2"/>
+                  <path d="M4 5V3.5C4 2.4 4.9 1.5 6 1.5C7.1 1.5 8 2.4 8 3.5V5" stroke="#64748B" stroke-width="1.2"/>
+                </svg>
+                <span>pos.velto.id/dashboard</span>
+              </div>
+              <span class="mockup-tag mockup-tag--redev">Under Redevelopment</span>
+            </div>
+            <picture>
+              <source srcset="/images/products/velto-pos-dashboard.webp" type="image/webp" />
+              <img
+                src="/images/products/velto-pos-dashboard.png"
+                alt="Velto POS application selection dashboard showing sales, cashier, inventory, and shift workflows"
+                width="980"
+                height="499"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="dashboard-screenshot"
+              />
+            </picture>
+          </div>
+          <p class="hero-caption">
+            <strong>Velto POS preview</strong> — Application management interface. Currently undergoing codebase redevelopment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VISION ───────────────────────────────────────────── -->
+  <section class="section section--soft" id="vision" aria-labelledby="vision-heading">
+    <div class="container">
+      <div class="vision-grid">
+        <div class="vision-text">
+          <SectionHeading
+            eyebrow="Our Vision"
+            headline="Business software should work better together."
+            align="left"
+          />
+          <p class="vision-body">
+            Growing businesses often rely on separate tools to manage different parts of their operations — sales, inventory, website management, reporting. Each tool is its own island.
+          </p>
+          <p class="vision-body">
+            Velto is exploring a more connected approach: building modular software designed to evolve alongside business needs, so that the tools you adopt can eventually share context and reduce friction between workflows.
+          </p>
+          <a href="/platform/" class="btn btn-primary" id="vision-platform-link">
+            Explore the Platform Vision
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Conceptual connection diagram -->
+        <div class="vision-diagram" aria-hidden="true">
+          <div class="diagram-modules">
+            <div class="diagram-module diagram-module--active">
+              <div class="diagram-module__dot"></div>
+              <div class="diagram-module__content">
+                <strong>Velto POS</strong>
+                <span>Point-of-sale & inventory</span>
+              </div>
+            </div>
+            <div class="diagram-connector"></div>
+            <div class="diagram-module diagram-module--active">
+              <div class="diagram-module__dot"></div>
+              <div class="diagram-module__content">
+                <strong>WPDash</strong>
+                <span>WordPress monitoring</span>
+              </div>
+            </div>
+            <div class="diagram-connector diagram-connector--future"></div>
+            <div class="diagram-module diagram-module--future">
+              <div class="diagram-module__dot"></div>
+              <div class="diagram-module__content">
+                <strong>Future modules</strong>
+                <span>Expanding ecosystem</span>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-note">
+            Modular architecture under exploration — modules will connect as development progresses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ─────────────────────────────────────────── -->
+  <section class="section" id="products" aria-labelledby="products-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What We're Building"
+        headline="A growing ecosystem, built one product at a time."
+        body="We're developing focused software products with a shared long-term vision: making essential business workflows easier to manage."
+      />
+      <div class="products-grid">
+        <ProductCard
+          name="Velto POS"
+          status="under-redevelopment"
+          description="Velto POS is being redeveloped with a focus on organized point-of-sale workflows, inventory, cashier shifts, and outlet operations."
+          ctaLabel="Explore Velto POS"
+          ctaHref="https://pos.velto.id"
+          internalHref="/products/pos/"
+          icon="pos"
+        />
+        <ProductCard
+          name="WPDash"
+          status="in-development"
+          description="WPDash is being developed to help website owners monitor and manage the health and security of their WordPress websites."
+          ctaLabel="Explore WPDash"
+          ctaHref="https://wpdash.velto.id"
+          internalHref="/products/wpdash/"
+          icon="wpdash"
+        />
+      </div>
+
+      <!-- WPDash In-Depth Product Showcase -->
+      <div class="wpdash-showcase" id="wpdash-showcase">
+        <div class="wpdash-showcase__grid">
+          <div class="wpdash-showcase__content">
+            <div class="wpdash-showcase__header">
+              <span class="mockup-tag mockup-tag--dev">In Development</span>
+              <span class="showcase-category">Product Spotlight</span>
+            </div>
+            <h3 class="wpdash-showcase__title">A clearer view of WordPress website health.</h3>
+            <p class="wpdash-showcase__desc">
+              WPDash is being developed to give agencies and businesses complete operational visibility across their WordPress fleet. The Executive Overview brings together security posture, update hygiene, vulnerability tracking, and site health into a centralized dashboard.
+            </p>
+            <div class="wpdash-showcase__pills">
+              <div class="showcase-pill">
+                <span class="showcase-pill__dot"></span>
+                <span>Fleet Health Monitoring</span>
+              </div>
+              <div class="showcase-pill">
+                <span class="showcase-pill__dot"></span>
+                <span>Security Posture Tracking</span>
+              </div>
+              <div class="showcase-pill">
+                <span class="showcase-pill__dot"></span>
+                <span>Multi-Site Visibility</span>
+              </div>
+            </div>
+            <div class="wpdash-showcase__actions">
+              <a href="/products/wpdash/" class="btn btn-primary" id="showcase-wpdash-details">
+                Explore WPDash Details
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="https://wpdash.velto.id" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" id="showcase-wpdash-external">
+                Visit wpdash.velto.id
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <p class="wpdash-showcase__disclaimer">
+              <em>Early development interface preview. Displayed security indicators and telemetry reflect intended system design and are not yet available for customer onboarding.</em>
+            </p>
+          </div>
+
+          <div class="wpdash-showcase__visual">
+            <div class="mockup-frame">
+              <div class="mockup-bar">
+                <div class="mockup-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-address" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <rect x="2" y="5" width="8" height="6" rx="1" stroke="#64748B" stroke-width="1.2"/>
+                    <path d="M4 5V3.5C4 2.4 4.9 1.5 6 1.5C7.1 1.5 8 2.4 8 3.5V5" stroke="#64748B" stroke-width="1.2"/>
+                  </svg>
+                  <span>wpdash.velto.id/dashboard</span>
+                </div>
+                <span class="mockup-tag mockup-tag--dev">In Development</span>
+              </div>
+              <picture>
+                <source srcset="/images/products/wpdash-dashboard.webp" type="image/webp" />
+                <img
+                  src="/images/products/wpdash-dashboard.png"
+                  alt="WPDash Executive Overview dashboard interface showing WordPress fleet health, security score, and site monitoring metrics"
+                  width="980"
+                  height="499"
+                  loading="lazy"
+                  decoding="async"
+                  class="dashboard-screenshot"
+                />
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PHILOSOPHY ───────────────────────────────────────── -->
+  <section class="section section--soft" id="philosophy" aria-labelledby="philosophy-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How We Think About Software"
+        headline="Focused tools. A broader vision."
+      />
+      <div class="philosophy-grid">
+        <div class="philosophy-block">
+          <div class="philosophy-block__number" aria-hidden="true">01</div>
+          <h3>Purpose-built products</h3>
+          <p>Each product starts with a specific operational problem and a clear purpose. We believe focused tools solve real problems better than broad platforms that try to do everything at once.</p>
+        </div>
+        <div class="philosophy-block">
+          <div class="philosophy-block__number" aria-hidden="true">02</div>
+          <h3>Modular by design</h3>
+          <p>We are exploring a modular approach that can evolve with different business needs. Products are designed with future connectivity in mind, without forcing integration before it is ready.</p>
+        </div>
+        <div class="philosophy-block">
+          <div class="philosophy-block__number" aria-hidden="true">03</div>
+          <h3>Built with room to grow</h3>
+          <p>Our long-term direction is to make it easier for businesses to adopt the tools they need as their operations develop — without outgrowing their software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SOLUTIONS ────────────────────────────────────────── -->
+  <section class="section" id="solutions" aria-labelledby="solutions-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Designed Around Business Needs"
+        headline="Different workflows. A shared ambition."
+        body="We are building for operational contexts where better software tooling makes a genuine difference."
+      />
+      <div class="solutions-grid">
+        <SolutionCard
+          title="Retail Operations"
+          description="Retail businesses manage product catalogues, stock levels, cashier operations, and customer transactions — often across multiple touchpoints. Velto POS is being built with these operational realities in mind."
+          icon="retail"
+          href="/solutions/retail/"
+        />
+        <SolutionCard
+          title="Food & Beverage Operations"
+          description="Food and beverage businesses face fast-paced service, perishable inventory, shift-based staffing, and outlet-level reporting. We are designing for this context — where operational clarity matters."
+          icon="food"
+          href="/solutions/food-and-beverage/"
+        />
+        <SolutionCard
+          title="Growing & Multi-Outlet Businesses"
+          description="As businesses open new outlets, operational visibility becomes harder to maintain. Our modular approach is designed to scale alongside businesses without requiring a complete platform rebuild."
+          icon="multi-outlet"
+          href="/solutions/multi-outlet/"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── AI / INNOVATION ──────────────────────────────────── -->
+  <section class="section section--soft" id="innovation" aria-labelledby="innovation-heading">
+    <div class="container">
+      <div class="innovation-grid">
+        <div class="innovation-text">
+          <SectionHeading
+            eyebrow="Exploring What's Next"
+            headline="Making business software more intelligent."
+            align="left"
+          />
+          <p class="innovation-body">
+            We are exploring how AI could help turn operational information into useful insights, simplify repetitive workflows, and support better business decisions — without adding complexity.
+          </p>
+          <p class="innovation-body">
+            This is an area of active exploration. We are evaluating where intelligence can genuinely help, rather than applying it where it adds noise.
+          </p>
+          <p class="innovation-disclaimer">
+            The ideas presented here represent planned exploration, not deployed capabilities.
+          </p>
+        </div>
+        <div class="innovation-visual" aria-hidden="true">
+          <div class="ai-concept">
+            <div class="ai-flow">
+              <div class="ai-flow__input">
+                <div class="ai-chip">Sales data</div>
+                <div class="ai-chip">Inventory</div>
+                <div class="ai-chip">Operations</div>
+              </div>
+              <div class="ai-flow__arrow">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M6 16H26M26 16L20 10M26 16L20 22" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="ai-flow__output">
+                <div class="ai-chip ai-chip--output">Operational insights</div>
+                <div class="ai-chip ai-chip--output">Decision support</div>
+              </div>
+            </div>
+            <p class="ai-note">Conceptual — under exploration</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRINCIPLES ───────────────────────────────────────── -->
+  <section class="section" id="principles" aria-labelledby="principles-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How We Build"
+        headline="Our development principles."
+        body="The values that guide how we approach each product decision."
+      />
+      <div class="principles-grid">
+        <div class="principle-item">
+          <div class="principle-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 3L3 7V11C3 15.4 6.5 19.6 11 21C15.5 19.6 19 15.4 19 11V7L11 3Z" stroke="#245BE8" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <h3>Practical problem-solving</h3>
+          <p>We start with real operational problems, not hypothetical product categories. Each feature begins with a genuine workflow challenge.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none" opacity="0.4"/>
+            </svg>
+          </div>
+          <h3>Clear product foundations</h3>
+          <p>We prefer building fewer things well over many things poorly. Each product is designed to stand on its own before being connected to others.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <path d="M7 11L10 14L15 9" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Responsible use of technology</h3>
+          <p>We apply new capabilities — including AI — where they genuinely improve outcomes, not as marketing claims. We are honest about what is available and what is planned.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 3V7M11 15V19M3 11H7M15 11H19" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="11" cy="11" r="3" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <h3>Modular development</h3>
+          <p>Products are built with extensibility in mind. As capabilities mature, they are designed to connect — without requiring users to rebuild their workflows from scratch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESOURCES / BLOG ─────────────────────────────────── -->
+  <section class="section section--soft" id="resources" aria-labelledby="resources-heading">
+    <div class="container">
+      <div class="resources-header">
+        <SectionHeading
+          eyebrow="Ideas and Updates"
+          headline="Notes from the journey."
+          align="left"
+        />
+        <a href="/blog/" class="btn btn-secondary resources-all-link" id="view-all-posts">
+          View all posts
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      {recentPosts.length > 0 ? (
+        <div class="resources-grid">
+          {recentPosts.map((post) => (
+            <ResourceCard
+              title={post.title}
+              excerpt={post.excerpt}
+              category={post.categories[0]}
+              date={post.date}
+              slug={post.slug}
+              imageUrl={post.imageUrl}
+              imageAlt={post.imageAlt}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="resources-empty">
+          <div class="resources-empty__icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="10" width="32" height="36" rx="3" stroke="#BFDBFE" stroke-width="2" fill="none"/>
+              <line x1="16" y1="20" x2="32" y2="20" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <line x1="16" y1="27" x2="32" y2="27" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <line x1="16" y1="34" x2="24" y2="34" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"/>
+              <rect x="14" y="4" width="20" height="12" rx="1.5" stroke="#BFDBFE" stroke-width="2" fill="white"/>
+            </svg>
+          </div>
+          <p class="resources-empty__text">
+            Articles are on their way. Check back soon for updates from the Velto team.
+          </p>
+          <a href="/blog/" class="btn btn-secondary" id="blog-empty-link">Visit the Blog</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ─── CLOSING CTA ──────────────────────────────────────── -->
+  <CTASection
+    headline="Let's build better business software."
+    body="We're developing Velto with a long-term vision for more connected business operations. If our direction aligns with your interests, we'd like to hear from you."
+    primaryCta={{ label: 'Get in Touch', href: '/company/contact/' }}
+    secondaryCta={{ label: 'Explore the Roadmap', href: '/platform/' }}
+    variant="navy"
+  />
+
+</BaseLayout>
+
+<style>
+  /* ─── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 60%);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    color: #14264D;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .hero-body {
+    font-size: 1.125rem;
+    color: #64748B;
+    line-height: 1.7;
+    max-width: 44ch;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .hero-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* Hero Visual & Mockup Frame */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mockup-frame {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px -15px rgba(20, 38, 77, 0.12), 0 0 0 1px rgba(20, 38, 77, 0.04);
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mockup-frame:hover {
+    box-shadow: 0 24px 48px -12px rgba(20, 38, 77, 0.16), 0 0 0 1px rgba(36, 91, 232, 0.15);
+  }
+
+  .mockup-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.875rem;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .mockup-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mockup-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .mockup-dots span:nth-child(1) { background: #FDA4AF; }
+  .mockup-dots span:nth-child(2) { background: #FCD34D; }
+  .mockup-dots span:nth-child(3) { background: #86EFAC; }
+
+  .mockup-address {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.625rem;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #64748B;
+    max-width: 260px;
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mockup-address span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mockup-tag {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .mockup-bar {
+      padding: 0.4rem 0.625rem;
+      gap: 0.5rem;
+    }
+    .mockup-address {
+      display: none;
+    }
+    .mockup-tag {
+      font-size: 0.625rem;
+      padding: 0.175rem 0.4rem;
+    }
+  }
+
+  .mockup-tag--redev {
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+  }
+
+  .mockup-tag--dev {
+    color: #1E40AF;
+    background: #DBEAFE;
+    border: 1px solid #BFDBFE;
+  }
+
+  .dashboard-screenshot {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 980 / 499;
+    object-fit: cover;
+    background: #F8FAFC;
+  }
+
+  .hero-caption {
+    font-size: 0.8125rem;
+    color: #64748B;
+    text-align: center;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .hero-caption strong {
+    color: #14264D;
+  }
+
+  /* ─── VISION ── */
+  .section--soft {
+    background-color: #F5F8FF;
+  }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .vision-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .vision-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .vision-body {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .vision-diagram {
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 2rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .vision-diagram {
+      padding: 1.25rem;
+    }
+  }
+
+  .diagram-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+  }
+
+  .diagram-module {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #F5F8FF;
+    min-width: 0;
+  }
+
+  .diagram-module--future {
+    opacity: 0.5;
+  }
+
+  .diagram-module__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #245BE8;
+    flex-shrink: 0;
+  }
+
+  .diagram-module--future .diagram-module__dot {
+    background: #CBD5E1;
+  }
+
+  .diagram-module__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .diagram-module__content strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #14264D;
+  }
+
+  .diagram-module__content span {
+    font-size: 0.8125rem;
+    color: #64748B;
+  }
+
+  .diagram-connector {
+    width: 1.5px;
+    height: 1.5rem;
+    background: #BFDBFE;
+    margin-left: 1.9375rem;
+  }
+
+  .diagram-connector--future {
+    background: #E2E8F0;
+  }
+
+  .diagram-note {
+    font-size: 0.75rem;
+    color: #94A3B8;
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ─── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ─── WPDASH SHOWCASE ── */
+  .wpdash-showcase {
+    margin-top: 3.5rem;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(20, 38, 77, 0.04);
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .wpdash-showcase {
+      padding: 1.25rem;
+      border-radius: 14px;
+      margin-top: 2rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .wpdash-showcase {
+      padding: 3rem;
+    }
+  }
+
+  .wpdash-showcase__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  @media (min-width: 992px) {
+    .wpdash-showcase__grid {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .wpdash-showcase__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .wpdash-showcase__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .showcase-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+  }
+
+  .wpdash-showcase__title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .wpdash-showcase__desc {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .wpdash-showcase__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .showcase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #14264D;
+    background: #EAF2FF;
+    border: 1px solid #BFDBFE;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .showcase-pill__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #245BE8;
+    flex-shrink: 0;
+  }
+
+  .wpdash-showcase__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .wpdash-showcase__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .wpdash-showcase__actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .wpdash-showcase__disclaimer {
+    font-size: 0.75rem;
+    color: #94A3B8;
+    line-height: 1.6;
+    margin: 0;
+    border-top: 1px dashed #E2E8F0;
+    padding-top: 0.75rem;
+  }
+
+  .wpdash-showcase__visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* ─── PHILOSOPHY ── */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .philosophy-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .philosophy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem;
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .philosophy-block {
+      padding: 1.25rem;
+    }
+  }
+
+  .philosophy-block:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 4px 16px rgb(36 91 232 / 0.07);
+  }
+
+  .philosophy-block__number {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #245BE8;
+    opacity: 0.6;
+  }
+
+  .philosophy-block h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .philosophy-block p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ─── SOLUTIONS ── */
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 900px) {
+    .solutions-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ─── INNOVATION ── */
+  .innovation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .innovation-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .innovation-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .innovation-body {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .innovation-disclaimer {
+    font-size: 0.8125rem;
+    color: #94A3B8;
+    font-style: italic;
+    padding: 0.75rem 1rem;
+    background: #F5F8FF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    margin: 0;
+  }
+
+  .ai-concept {
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 2rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .ai-concept {
+      padding: 1.25rem;
+    }
+  }
+
+  .ai-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .ai-flow__arrow {
+    flex-shrink: 0;
+    color: #245BE8;
+    transform: rotate(90deg);
+  }
+
+  @media (min-width: 580px) {
+    .ai-flow {
+      flex-direction: row;
+      justify-content: center;
+    }
+    .ai-flow__arrow {
+      transform: none;
+    }
+  }
+
+  .ai-flow__input,
+  .ai-flow__output {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ai-chip {
+    background: #EAF2FF;
+    border: 1px solid #BFDBFE;
+    color: #245BE8;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .ai-chip--output {
+    background: #F5F8FF;
+    border-color: #E2E8F0;
+    color: #14264D;
+  }
+
+  .ai-note {
+    font-size: 0.75rem;
+    color: #94A3B8;
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ─── PRINCIPLES ── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .principles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .principle-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.75rem;
+    border-radius: 12px;
+    border: 1.5px solid #E2E8F0;
+    background: white;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .principle-item {
+      padding: 1.25rem;
+    }
+  }
+
+  .principle-icon {
+    width: 44px;
+    height: 44px;
+    background: #EAF2FF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .principle-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+  }
+
+  .principle-item p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ─── RESOURCES ── */
+  .resources-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .resources-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .resources-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .resources-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 4rem 2rem;
+    background: white;
+    border: 1.5px dashed #E2E8F0;
+    border-radius: 16px;
+    text-align: center;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .resources-empty {
+      padding: 2.5rem 1.25rem;
+    }
+  }
+
+  .resources-empty__text {
+    font-size: 0.9375rem;
+    color: #94A3B8;
+    max-width: 40ch;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Retail Operations — Velto Solutions"
+  description="Velto is designing modular business software with retail operations in mind — point-of-sale workflows, inventory management, cashier shifts, and outlet-level visibility."
+>
+  <section class="section solution-page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/solutions/">Solutions</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">Retail</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">Target Context</p>
+      <h1>Retail operations.</h1>
+      <p class="solution-page-hero__body">
+        Retail businesses manage product catalogues, stock levels, cashier operations, and customer transactions — often across multiple touchpoints. Running these operations smoothly requires software that understands how retail actually works.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container solution-content">
+      <div class="solution-challenges">
+        <h2>Operational challenges we're designing for.</h2>
+        <div class="challenge-list">
+          <div class="challenge-item">
+            <h3>Transaction management at the counter</h3>
+            <p>Point-of-sale interactions need to be fast, reliable, and clearly tracked. Velto POS is being designed to make transaction workflows predictable and auditable at the cashier level.</p>
+          </div>
+          <div class="challenge-item">
+            <h3>Inventory that stays accurate</h3>
+            <p>Retail inventory is dynamic. Stock levels change with every sale, every delivery, and every adjustment. Keeping inventory data accurate without constant manual effort is a core design goal for Velto POS.</p>
+          </div>
+          <div class="challenge-item">
+            <h3>Cashier shift accountability</h3>
+            <p>Retail operations run in shifts. Opening balances, closing balances, and cashier-level summaries provide the operational clarity that retail managers need — without extra reconciliation work.</p>
+          </div>
+          <div class="challenge-item">
+            <h3>Outlet-level visibility</h3>
+            <p>For businesses operating across multiple locations, consolidated and outlet-specific reporting makes a meaningful difference in day-to-day management.</p>
+          </div>
+        </div>
+        <p class="solution-note">
+          These operational challenges represent the design direction for Velto POS. Velto does not have verified retail customers. This page describes the context we are building for, not case studies or production deployments.
+        </p>
+      </div>
+      <div class="solution-products">
+        <div class="solution-product-card">
+          <h3>Relevant product</h3>
+          <div class="relevant-product">
+            <strong>Velto POS</strong>
+            <span class="relevant-product__status">Under redevelopment</span>
+            <p>Velto POS is being redeveloped with retail and point-of-sale operations in mind.</p>
+            <a href="/products/pos/" class="btn btn-primary relevant-product__cta" id="retail-pos-link">Learn about Velto POS</a>
+          </div>
+        </div>
+
+        <div class="solution-image-card">
+          <picture>
+            <source srcset="/images/solutions/retail-environment.webp" type="image/webp" />
+            <img
+              src="/images/solutions/retail-environment.jpg"
+              alt="Modern boutique retail store floor and organized merchandise display"
+              width="600"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              class="solution-image"
+            />
+          </picture>
+          <div class="solution-image-caption">
+            <span>Operational Context: Modern Retail Environment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Running a retail business?"
+    body="If you manage retail operations and our direction is relevant to your context, we'd like to understand your workflows."
+    primaryCta={{ label: 'Get in Touch', href: '/company/contact/' }}
+    secondaryCta={{ label: 'All Solutions', href: '/solutions/' }}
+    variant="blue"
+  />
+</BaseLayout>
+
+<style>
+  .solution-page-hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%);
+  }
+
+  .breadcrumb ol {
+    display: flex; gap: 0.5rem; list-style: none; margin: 0 0 1.5rem 0; padding: 0; font-size: 0.875rem; color: #94A3B8;
+  }
+  .breadcrumb a { color: #64748B; text-decoration: none; }
+  .breadcrumb a:hover { color: #245BE8; }
+
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 800; color: #14264D;
+    letter-spacing: -0.03em; line-height: 1.15; margin: 0.5rem 0;
+  }
+
+  .solution-page-hero__body {
+    font-size: 1.125rem; color: #64748B; line-height: 1.7; max-width: 52ch; margin: 0;
+  }
+
+  .solution-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .solution-content {
+      grid-template-columns: 1fr 320px;
+    }
+  }
+
+  h2 {
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem); font-weight: 700; color: #14264D;
+    margin: 0 0 1.75rem 0; letter-spacing: -0.02em;
+  }
+
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .challenge-item {
+    padding-left: 1.25rem;
+    border-left: 2px solid #EAF2FF;
+  }
+
+  .challenge-item h3 {
+    font-size: 1rem; font-weight: 700; color: #14264D; margin: 0 0 0.375rem 0;
+  }
+
+  .challenge-item p {
+    font-size: 0.9375rem; color: #64748B; line-height: 1.65; margin: 0;
+  }
+
+  .solution-note {
+    font-size: 0.8125rem; color: #94A3B8; font-style: italic;
+    margin-top: 1.75rem; padding: 0.75rem 1rem;
+    background: #F5F8FF; border: 1px solid #E2E8F0; border-radius: 8px;
+  }
+
+  .solution-products {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 5rem;
+  }
+
+  .solution-product-card {
+    background: white; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 1.5rem;
+  }
+
+  .solution-image-card {
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .solution-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .solution-image-caption {
+    padding: 0.625rem 1rem;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #64748B;
+    line-height: 1.4;
+  }
+
+  .solution-product-card h3 {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #94A3B8; margin: 0 0 1rem 0;
+  }
+
+  .relevant-product {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+
+  .relevant-product strong {
+    font-size: 1.0625rem; font-weight: 700; color: #14264D;
+  }
+
+  .relevant-product__status {
+    font-size: 0.8125rem; color: #1D4ED8; font-weight: 500;
+  }
+
+  .relevant-product p {
+    font-size: 0.9375rem; color: #64748B; line-height: 1.6; margin: 0;
+  }
+
+  .relevant-product__cta {
+    margin-top: 0.5rem;
+  }
+</style>

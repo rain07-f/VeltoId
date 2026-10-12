@@ -1,0 +1,468 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<BaseLayout
+  title="About Velto — Building Better Business Systems"
+  description="Velto is an early-stage software startup building modular software to help businesses organize workflows with clarity, consistency, and control."
+>
+  <!-- ─── ABOUT HERO ─────────────────────────────────────────── -->
+  <section class="section about-hero" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-hero__grid">
+        <!-- Left: Narrative -->
+        <div class="about-hero__text">
+          <p class="eyebrow">About Velto</p>
+          <h1 id="about-heading">Building better systems for growing businesses.</h1>
+          <p class="about-hero__body">
+            Velto is building practical software to help businesses manage their operations with greater clarity, consistency, and control.
+          </p>
+          <p class="about-hero__subtext">
+            Growing businesses frequently rely on fragmented tools that fail to communicate. We are developing focused, modular software products designed to bring essential business workflows closer together.
+          </p>
+          <div class="about-hero__actions">
+            <a href="#products" class="btn btn-primary" id="about-hero-products-btn">
+              What We're Building
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M7 11.5L3.5 8M7 11.5L10.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="/company/contact/" class="btn btn-secondary" id="about-hero-contact-btn">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Unsplash Technology Office Photography -->
+        <div class="about-hero__visual">
+          <div class="about-image-card">
+            <picture>
+              <source srcset="/images/about/technology-office.webp" type="image/webp" />
+              <img
+                src="/images/about/technology-office.jpg"
+                alt="Modern technology workspace with natural light, laptop, and contemporary architectural design"
+                width="1200"
+                height="800"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="about-image"
+              />
+            </picture>
+            <div class="about-image__caption">
+              <span>Modern workspace environment</span>
+              <span class="caption-dot">•</span>
+              <span class="caption-source">Photo by Nastuh Abootalebi on Unsplash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHAT WE'RE BUILDING ───────────────────────────────── -->
+  <section class="section section--soft" id="products" aria-labelledby="building-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What We're Building"
+        headline="A focused roadmap of modular business software."
+        body="Rather than an all-in-one suite that tries to do everything at once, Velto focuses on purpose-built products that solve concrete operational challenges with room to connect over time."
+      />
+
+      <div class="products-grid">
+        <ProductCard
+          name="Velto POS"
+          status="under-redevelopment"
+          description="Velto POS is being redeveloped with a focus on organized point-of-sale workflows, inventory, cashier shifts, and outlet operations."
+          ctaLabel="Explore Velto POS"
+          ctaHref="https://pos.velto.id"
+          internalHref="/products/pos/"
+          icon="pos"
+        />
+        <ProductCard
+          name="WPDash"
+          status="in-development"
+          description="WPDash is being developed to help website owners monitor and manage the health and security of their WordPress websites."
+          ctaLabel="Explore WPDash"
+          ctaHref="https://wpdash.velto.id"
+          internalHref="/products/wpdash/"
+          icon="wpdash"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OUR APPROACH ──────────────────────────────────────── -->
+  <section class="section" id="approach" aria-labelledby="approach-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Our Approach"
+        headline="Principles guiding how we build software."
+        body="We prioritize deliberate engineering, candid communication, and lasting utility over short-lived trends."
+      />
+
+      <div class="approach-grid">
+        <div class="approach-card">
+          <div class="approach-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <path d="M7 12L10 15L17 8" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Practical functionality</h3>
+          <p>
+            Every product begins with a specific operational challenge that businesses encounter every day. We build features designed to solve immediate operational friction, avoiding unnecessary bloat.
+          </p>
+        </div>
+
+        <div class="approach-card">
+          <div class="approach-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <line x1="3" y1="9" x2="21" y2="9" stroke="#245BE8" stroke-width="1.5"/>
+              <circle cx="6" cy="6.5" r="1" fill="#245BE8"/>
+              <circle cx="9" cy="6.5" r="1" fill="#245BE8"/>
+              <circle cx="12" cy="6.5" r="1" fill="#245BE8"/>
+              <line x1="8" y1="20" x2="16" y2="20" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="12" y1="17" x2="12" y2="20" stroke="#245BE8" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Clear, uncluttered interfaces</h3>
+          <p>
+            Complex operations do not need complicated user interfaces. We prioritize clean information architecture and intuitive interactions to minimize staff training overhead and operational errors.
+          </p>
+        </div>
+
+        <div class="approach-card">
+          <div class="approach-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+              <path d="M17 13V21M13 17H21" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Built with room to grow</h3>
+          <p>
+            Products are designed with modular extensibility in mind from the earliest prototypes. As business operations expand, new modules can be adopted smoothly without demanding full platform replacements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRANSPARENCY CALLOUT ──────────────────────────────── -->
+  <section class="section section--soft" id="stage">
+    <div class="container">
+      <div class="stage-card">
+        <div class="stage-card__header">
+          <span class="status-badge status-badge--redev">EARLY-STAGE STARTUP</span>
+          <h2>Where we stand today.</h2>
+        </div>
+        <p class="stage-card__intro">
+          Velto is at the beginning of its journey. We are completely transparent about our current development status:
+        </p>
+        <div class="stage-card__grid">
+          <div class="stage-item">
+            <span class="stage-item__indicator"></span>
+            <div>
+              <strong>Velto POS is under active redevelopment</strong>
+              <p>The codebase is being rewritten with a stronger architectural foundation for transactions, inventory, and shift workflows.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <span class="stage-item__indicator"></span>
+            <div>
+              <strong>WPDash is in active development</strong>
+              <p>The monitoring dashboard is being built for WordPress fleet management and security visibility.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <span class="stage-item__indicator"></span>
+            <div>
+              <strong>No fabricated metrics or testimonials</strong>
+              <p>We do not publish invented customer counts, commercial testimonials, or unverified performance claims.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLOSING CTA ───────────────────────────────────────── -->
+  <CTASection
+    headline="Interested in following our journey?"
+    body="Whether you want to learn more about Velto POS, follow WPDash development, or explore early partnerships, we'd like to hear from you."
+    primaryCta={{ label: 'Contact Us', href: '/company/contact/' }}
+    secondaryCta={{ label: 'Explore the Platform', href: '/platform/' }}
+    variant="blue"
+  />
+</BaseLayout>
+
+<style>
+  /* ─── ABOUT HERO ── */
+  .about-hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 60%);
+    overflow: hidden;
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 992px) {
+    .about-hero__grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+
+  .about-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .about-hero__body {
+    font-size: 1.125rem;
+    color: #172033;
+    font-weight: 500;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .about-hero__subtext {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Image card container */
+  .about-hero__visual {
+    width: 100%;
+  }
+
+  .about-image-card {
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px -15px rgba(20, 38, 77, 0.12), 0 0 0 1px rgba(20, 38, 77, 0.04);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .about-image-card:hover {
+    box-shadow: 0 24px 48px -12px rgba(20, 38, 77, 0.16), 0 0 0 1px rgba(36, 91, 232, 0.15);
+  }
+
+  .about-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  .about-image__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 1rem;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.75rem;
+    color: #64748B;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .caption-dot {
+    color: #CBD5E1;
+  }
+
+  .caption-source {
+    color: #94A3B8;
+  }
+
+  /* ─── SECTION STYLING ── */
+  .section--soft {
+    background-color: #F8FAFC;
+  }
+
+  /* ─── PRODUCTS GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ─── APPROACH GRID ── */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .approach-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .approach-card {
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .approach-card:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 4px 16px rgb(36 91 232 / 0.08);
+  }
+
+  .approach-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #EAF2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .approach-card h3 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .approach-card p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ─── STAGE CARD ── */
+  .stage-card {
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(20, 38, 77, 0.04);
+  }
+
+  @media (min-width: 768px) {
+    .stage-card {
+      padding: 3.5rem;
+    }
+  }
+
+  .stage-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .stage-card__header h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+    color: #14264D;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .stage-card__intro {
+    font-size: 1.0625rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 1rem 0 2rem 0;
+    max-width: 65ch;
+  }
+
+  .stage-card__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .stage-card__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .stage-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+  }
+
+  .stage-item__indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #245BE8;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .stage-item strong {
+    font-size: 0.9375rem;
+    color: #14264D;
+    display: block;
+    margin-bottom: 0.375rem;
+    line-height: 1.4;
+  }
+
+  .stage-item p {
+    font-size: 0.875rem;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>

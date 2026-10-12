@@ -1,0 +1,47 @@
+---
+export interface Props {
+  status: 'under-redevelopment' | 'in-development' | 'coming-soon';
+}
+
+const { status } = Astro.props;
+
+const statusMap = {
+  'under-redevelopment': {
+    label: 'Under Redevelopment',
+    class: 'badge-redevelopment',
+    dot: '#1D4ED8',
+  },
+  'in-development': {
+    label: 'In Development',
+    class: 'badge-development',
+    dot: '#C2610C',
+  },
+  'coming-soon': {
+    label: 'Coming Soon',
+    class: 'badge-coming',
+    dot: '#059669',
+  },
+};
+
+const config = statusMap[status];
+---
+
+<span class={`badge ${config.class}`} role="status" aria-label={`Development status: ${config.label}`}>
+  <span class="badge-dot" aria-hidden="true" style={`background-color: ${config.dot}`}></span>
+  {config.label}
+</span>
+
+<style>
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .badge-coming {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+  }
+</style>

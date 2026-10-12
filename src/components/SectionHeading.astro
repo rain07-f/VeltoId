@@ -1,0 +1,61 @@
+---
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  body?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  headline,
+  body,
+  align = 'center',
+  class: className = '',
+} = Astro.props;
+---
+
+<div class={`section-heading section-heading--${align} ${className}`}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{headline}</h2>
+  {body && <p class="section-heading__body">{body}</p>}
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 52ch;
+  }
+
+  .section-heading--center {
+    align-items: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-heading--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.375rem);
+    font-weight: 700;
+    color: #14264D;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+
+  .section-heading__body {
+    font-size: 1.0625rem;
+    color: #64748B;
+    line-height: 1.7;
+    max-width: 56ch;
+    margin: 0;
+  }
+</style>

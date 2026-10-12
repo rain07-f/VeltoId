@@ -1,0 +1,270 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, normalizePost } from '../../lib/wordpress';
+import type { WPPost } from '../../lib/wordpress.types';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getAllPosts();
+  return posts.map((post: WPPost) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+};
+
+interface Props {
+  post: WPPost;
+}
+
+const { post } = Astro.props;
+const normalized = normalizePost(post);
+
+function formatDate(dateStr: string): string {
+  try {
+    return new Date(dateStr).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
+const canonicalURL = `https://velto.id/blog/${normalized.slug}/`;
+---
+
+<BaseLayout
+  title={normalized.title}
+  description={normalized.excerpt || `Read ${normalized.title} on the Velto blog.`}
+  canonicalURL={canonicalURL}
+  ogType="article"
+  ogImage={normalized.imageUrl}
+  articleMeta={{
+    publishedTime: normalized.date,
+    modifiedTime: normalized.modified,
+    author: normalized.author,
+    tags: normalized.categories,
+  }}
+>
+  <article class="article" itemscope itemtype="https://schema.org/Article">
+    <!-- Hero -->
+    <header class="article-header section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="/blog/">Blog</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">{normalized.title}</li>
+          </ol>
+        </nav>
+
+        {normalized.categories.length > 0 && (
+          <div class="article-categories">
+            {normalized.categories.map((cat) => (
+              <span class="article-category">{cat}</span>
+            ))}
+          </div>
+        )}
+
+        <h1 itemprop="headline">{normalized.title}</h1>
+
+        <div class="article-meta">
+          {normalized.author && (
+            <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <span itemprop="name">{normalized.author}</span>
+            </span>
+          )}
+          {normalized.author && normalized.date && <span aria-hidden="true">·</span>}
+          {normalized.date && (
+            <time datetime={normalized.date} itemprop="datePublished">
+              {formatDate(normalized.date)}
+            </time>
+          )}
+          {normalized.modified !== normalized.date && (
+            <time datetime={normalized.modified} itemprop="dateModified" class="sr-only">
+              Updated {formatDate(normalized.modified)}
+            </time>
+          )}
+        </div>
+      </div>
+    </header>
+
+    {normalized.imageUrl && (
+      <div class="article-cover">
+        <div class="container">
+          <img
+            src={normalized.imageUrl}
+            alt={normalized.imageAlt || normalized.title}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="async"
+            itemprop="image"
+          />
+        </div>
+      </div>
+    )}
+
+    <!-- Content -->
+    <div class="article-body section">
+      <div class="container">
+        <div class="article-layout">
+          <div class="prose" itemprop="articleBody" set:html={normalized.content} />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="article-footer section section--soft">
+      <div class="container">
+        <div class="article-footer__inner">
+          <div>
+            <p class="article-footer__label">Continue reading</p>
+            <a href="/blog/" class="btn btn-secondary" id="article-back-to-blog">← Back to Blog</a>
+          </div>
+          <div class="article-footer__about">
+            <p>
+              Published on <a href="https://velto.id">Velto</a> — building a modular business software ecosystem.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <!-- Article Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": normalized.title,
+    "description": normalized.excerpt,
+    "url": canonicalURL,
+    "datePublished": normalized.date,
+    "dateModified": normalized.modified,
+    "author": normalized.author ? {
+      "@type": "Person",
+      "name": normalized.author,
+    } : undefined,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Velto",
+      "url": "https://velto.id",
+    },
+    ...(normalized.imageUrl ? {
+      "image": {
+        "@type": "ImageObject",
+        "url": normalized.imageUrl,
+      }
+    } : {}),
+  })} />
+</BaseLayout>
+
+<style>
+  .article-header {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 80%);
+    padding-bottom: 2rem;
+  }
+
+  .breadcrumb ol {
+    display: flex; gap: 0.5rem; list-style: none; margin: 0 0 1.5rem 0; padding: 0;
+    font-size: 0.875rem; color: #94A3B8;
+  }
+  .breadcrumb a { color: #64748B; text-decoration: none; }
+  .breadcrumb a:hover { color: #245BE8; }
+
+  .article-categories {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .article-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #245BE8;
+    background: #EAF2FF;
+    padding: 0.25rem 0.625rem;
+    border-radius: 99px;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0 0 1rem 0;
+    max-width: 20ch;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: #94A3B8;
+  }
+
+  .article-cover {
+    margin-bottom: 0;
+  }
+
+  .article-cover img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+  }
+
+  .article-body { padding-top: 3rem; }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 72ch;
+    margin: 0 auto;
+  }
+
+  .section--soft { background: #F5F8FF; }
+
+  .article-footer__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .article-footer__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .article-footer__about p {
+    font-size: 0.875rem;
+    color: #94A3B8;
+    margin: 0;
+  }
+
+  .article-footer__about a {
+    color: #245BE8;
+    text-decoration: none;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border-width: 0;
+  }
+</style>

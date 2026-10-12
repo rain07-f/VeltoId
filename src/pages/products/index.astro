@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="Products — Velto POS and WPDash"
+  description="Explore Velto's current product roadmap: Velto POS (under redevelopment) for point-of-sale operations, and WPDash (in development) for WordPress monitoring."
+>
+
+  <section class="section products-hero">
+    <div class="container">
+      <p class="eyebrow">What We're Building</p>
+      <h1>Focused products. A shared vision.</h1>
+      <p class="products-hero__body">
+        We're developing two products as the first stage of Velto's modular business software ecosystem. Each is purpose-built for a specific operational context.
+      </p>
+      <p class="products-disclaimer">
+        Both products are actively in development. They are not yet generally available for commercial onboarding.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="products-list-heading">
+    <div class="container">
+      <div class="products-grid">
+        <ProductCard
+          name="Velto POS"
+          status="under-redevelopment"
+          description="Velto POS is being redeveloped with a focus on organized point-of-sale workflows, inventory management, cashier shifts, and outlet operations."
+          ctaLabel="Explore Velto POS"
+          ctaHref="https://pos.velto.id"
+          internalHref="/products/pos/"
+          icon="pos"
+        />
+        <ProductCard
+          name="WPDash"
+          status="in-development"
+          description="WPDash is being developed to help website owners monitor and manage the health and security of their WordPress websites."
+          ctaLabel="Explore WPDash"
+          ctaHref="https://wpdash.velto.id"
+          internalHref="/products/wpdash/"
+          icon="wpdash"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Looking Ahead"
+        headline="The ecosystem is just beginning."
+        body="Velto's product roadmap will grow as each existing product matures. Future products will be introduced when they are ready — not before."
+      />
+      <div class="roadmap-note">
+        <div class="roadmap-note__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#245BE8" stroke-width="1.5" fill="none"/>
+            <path d="M12 8V12M12 16H12.01" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p>
+          Additional modules and operational workflows are being evaluated for future development as existing core products mature. When they are ready to be discussed publicly, they will be announced here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Interested in Velto's products?"
+    body="If our products align with your business needs or you'd like to follow development progress, we'd like to hear from you."
+    primaryCta={{ label: 'Contact Us', href: '/company/contact/' }}
+    secondaryCta={{ label: 'Explore the Platform', href: '/platform/' }}
+    variant="blue"
+  />
+
+</BaseLayout>
+
+<style>
+  .products-hero {
+    background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%);
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #14264D;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0.5rem 0;
+  }
+
+  .products-hero__body {
+    font-size: 1.125rem;
+    color: #64748B;
+    line-height: 1.7;
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .products-disclaimer {
+    font-size: 0.875rem;
+    color: #94A3B8;
+    font-style: italic;
+    padding: 0.75rem 1rem;
+    background: #F5F8FF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .section--soft {
+    background: #F5F8FF;
+  }
+
+  .roadmap-note {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: white;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 2.5rem;
+    max-width: 64ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .roadmap-note__icon {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .roadmap-note p {
+    font-size: 0.9375rem;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+  }
+</style>
