@@ -1,9 +1,13 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 // Contact email from environment variable.
-// Set CONTACT_EMAIL in .env before publishing.
 const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
+
+// Verified WordPress Contact Form 7 configuration
+const WP_BASE_URL = "https://be-web-utama.velto.id";
+const CF7_FORM_ID = "13";
+const CF7_FEEDBACK_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
 ---
 
 <BaseLayout
@@ -15,49 +19,240 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
       <p class="eyebrow">Get in Touch</p>
       <h1>We'd like to hear from you.</h1>
       <p class="contact-hero__body">
-        Whether you're interested in our products, want to share a use case, or simply want to follow our development — reach out. We read every message.
+        Whether you're interested in our products, want to share a use case, or
+        simply want to follow our development — reach out. We read every
+        message.
       </p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="contact-options-heading">
+  <section class="section" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-grid">
-        <!-- Primary Contact -->
+        <!-- Left: Interactive Contact Form & Direct Contact -->
         <div class="contact-primary">
-          <h2 id="contact-options-heading">How to reach us.</h2>
-          <p>
-            Velto is an early-stage startup. The best way to get in touch is by email. We typically respond within a few business days.
-          </p>
-
-          {contactEmail ? (
-            <div class="contact-email-card">
-              <div class="contact-email-card__icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="6" width="18" height="13" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
-                  <path d="M3 8L12 14L21 8" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div>
-                <p class="contact-email-card__label">Email us at</p>
-                <a href={`mailto:${contactEmail}`} class="contact-email-card__address" id="contact-email-link">
-                  {contactEmail}
-                </a>
-              </div>
-            </div>
-          ) : (
-            <div class="contact-email-placeholder">
-              <p>
-                Our contact email is being configured. In the meantime, please visit <a href="https://velto.id">velto.id</a> for updates or check back soon.
+          <div class="contact-form-card">
+            <div class="form-card-header">
+              <h2 id="contact-heading">Send us a message</h2>
+              <p class="form-card-subtitle">
+                Fill out the form below. Messages are processed directly by our
+                team and we typically respond within a few business days.
               </p>
             </div>
-          )}
 
+            <!-- Global Status Alert Banner -->
+            <div
+              id="form-alert"
+              class="form-alert"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+            </div>
+
+            <form
+              id="contact-form"
+              class="contact-form"
+              novalidate
+              data-endpoint={CF7_FEEDBACK_ENDPOINT}
+              data-form-id={CF7_FORM_ID}
+            >
+              <div class="form-grid">
+                <!-- Name Field (CF7: your-name) -->
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">
+                    Full Name <span class="required-mark" aria-hidden="true"
+                      >*</span
+                    >
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="your-name"
+                    class="form-input"
+                    placeholder="e.g. Alex Pratama"
+                    required
+                    autocomplete="name"
+                  />
+                  <span
+                    class="field-error"
+                    id="error-your-name"
+                    role="alert"
+                    aria-live="polite"></span>
+                </div>
+
+                <!-- Phone Field (CF7: your-phone) -->
+                <div class="form-group">
+                  <label for="contact-phone" class="form-label">
+                    Phone Number <span class="required-mark" aria-hidden="true"
+                      >*</span
+                    >
+                  </label>
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    name="your-phone"
+                    class="form-input"
+                    placeholder="e.g. 081234567890"
+                    required
+                    autocomplete="tel"
+                  />
+                  <span
+                    class="field-error"
+                    id="error-your-phone"
+                    role="alert"
+                    aria-live="polite"></span>
+                </div>
+              </div>
+
+              <!-- Email Field (CF7: your-email) -->
+              <div class="form-group">
+                <label for="contact-email" class="form-label">
+                  Email Address <span class="required-mark" aria-hidden="true"
+                    >*</span
+                  >
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="your-email"
+                  class="form-input"
+                  placeholder="e.g. alex@company.com"
+                  required
+                  autocomplete="email"
+                />
+                <span
+                  class="field-error"
+                  id="error-your-email"
+                  role="alert"
+                  aria-live="polite"></span>
+              </div>
+
+              <!-- Subject Field (CF7: your-subject) -->
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">
+                  Subject <span class="required-mark" aria-hidden="true">*</span
+                  >
+                </label>
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="your-subject"
+                  class="form-input"
+                  placeholder="e.g. Partnership inquiry / Product interest"
+                  required
+                />
+                <span
+                  class="field-error"
+                  id="error-your-subject"
+                  role="alert"
+                  aria-live="polite"></span>
+              </div>
+
+              <!-- Message Field (CF7: your-message) -->
+              <div class="form-group">
+                <label for="contact-message" class="form-label">
+                  Message / Details of Requirements <span class="optional-mark"
+                    >(optional)</span
+                  >
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="your-message"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Tell us about your business operational context, requirements, or questions..."
+                ></textarea>
+                <span
+                  class="field-error"
+                  id="error-your-message"
+                  role="alert"
+                  aria-live="polite"></span>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="form-actions">
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="btn btn-primary contact-submit-btn"
+                >
+                  <span
+                    class="submit-spinner"
+                    id="submit-spinner"
+                    aria-hidden="true"
+                    hidden></span>
+                  <span class="submit-text" id="submit-text">Send Message</span>
+                  <svg
+                    class="submit-arrow"
+                    id="submit-arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+                <span class="form-privacy-note"
+                  >We respect your privacy and never share your data.</span
+                >
+              </div>
+            </form>
+          </div>
+
+          <!-- Direct Email Fallback Option -->
+          {
+            contactEmail ? (
+              <div class="contact-email-card">
+                <div class="contact-email-card__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="3"
+                      y="6"
+                      width="18"
+                      height="13"
+                      rx="2"
+                      stroke="#245BE8"
+                      stroke-width="1.5"
+                      fill="none"
+                    />
+                    <path
+                      d="M3 8L12 14L21 8"
+                      stroke="#245BE8"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-email-card__label">Prefer direct email?</p>
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    class="contact-email-card__address"
+                    id="contact-email-link"
+                  >
+                    {contactEmail}
+                  </a>
+                </div>
+              </div>
+            ) : null
+          }
+
+          <!-- Topics List -->
           <div class="contact-topics">
             <h3>What you can write to us about:</h3>
             <ul>
               <li>Questions about Velto POS or WPDash</li>
-              <li>Your business operational context and how our products might fit</li>
+              <li>
+                Your business operational context and how our products might fit
+              </li>
               <li>Partnership or collaboration inquiries</li>
               <li>Following Velto's development progress</li>
               <li>Press or startup program inquiries</li>
@@ -66,11 +261,14 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
           </div>
         </div>
 
-        <!-- Right side: context cards & collaboration visual -->
+        <!-- Right side: Context cards & collaboration visual -->
         <div class="contact-context">
           <div class="contact-image-card">
             <picture>
-              <source srcset="/images/contact/team-collaboration.webp" type="image/webp" />
+              <source
+                srcset="/images/contact/team-collaboration.webp"
+                type="image/webp"
+              />
               <img
                 src="/images/contact/team-collaboration.jpg"
                 alt="Engineering and product team collaborating in a modern software workspace"
@@ -88,17 +286,29 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
 
           <div class="context-card">
             <h3>About our response time</h3>
-            <p>We are a small, early-stage team. We read every message and aim to respond within a few business days. We do not use automated response systems for initial inquiries.</p>
+            <p>
+              We are a small, focused team. We read every message and aim to
+              respond within a few business days. We do not use automated
+              response systems for initial inquiries.
+            </p>
           </div>
 
           <div class="context-card">
             <h3>A note on current availability</h3>
-            <p>Velto POS and WPDash are not yet commercially available. We cannot accept general onboarding requests at this time. If you reach out, please share your context so we can respond usefully.</p>
+            <p>
+              Velto POS and WPDash are currently under active development and
+              not yet commercially released. If you reach out, please share your
+              context so we can provide relevant updates.
+            </p>
           </div>
 
           <div class="context-card">
             <h3>For startup programs</h3>
-            <p>If you are evaluating Velto for a startup program, accelerator, or incubator — we welcome those conversations. Please include your program details in your message.</p>
+            <p>
+              If you are evaluating Velto for a startup program, accelerator, or
+              incubator — we welcome those conversations. Please include your
+              program details in your message.
+            </p>
           </div>
         </div>
       </div>
@@ -107,37 +317,317 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
 </BaseLayout>
 
 <style>
-  .contact-hero { background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%); }
+  .contact-hero {
+    background: linear-gradient(160deg, #f5f8ff 0%, #ffffff 70%);
+  }
 
-  h1 { font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 800; color: #14264D; letter-spacing: -0.03em; line-height: 1.15; margin: 0.5rem 0; }
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #14264d;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0.5rem 0;
+  }
 
-  .contact-hero__body { font-size: 1.125rem; color: #64748B; line-height: 1.7; max-width: 50ch; margin: 0; }
+  .contact-hero__body {
+    font-size: 1.125rem;
+    color: #64748b;
+    line-height: 1.7;
+    max-width: 50ch;
+    margin: 0;
+  }
 
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
     align-items: start;
+    min-width: 0;
   }
 
-  @media (min-width: 768px) {
-    .contact-grid { grid-template-columns: 1fr 1fr; }
+  @media (min-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 3.5rem;
+    }
   }
 
-  h2 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); font-weight: 700; color: #14264D; margin: 0 0 1rem 0; letter-spacing: -0.02em; }
+  .contact-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+  }
 
-  .contact-primary { display: flex; flex-direction: column; gap: 1.5rem; }
+  /* ─── Contact Form Card ─────────────────────────────────────── */
+  .contact-form-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px -2px rgba(20, 38, 77, 0.05);
+    min-width: 0;
+  }
 
-  .contact-primary > p { font-size: 1rem; color: #64748B; line-height: 1.7; margin: 0; }
+  @media (max-width: 540px) {
+    .contact-form-card {
+      padding: 1.25rem;
+      border-radius: 14px;
+    }
+  }
 
+  .form-card-header {
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+    font-weight: 700;
+    color: #14264d;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .form-card-subtitle {
+    font-size: 0.9375rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ─── Status Alert Banners ──────────────────────────────────── */
+  .form-alert {
+    padding: 0.875rem 1.125rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .form-alert[hidden] {
+    display: none;
+  }
+
+  .form-alert--success {
+    background-color: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    color: #166534;
+  }
+
+  .form-alert--error {
+    background-color: #fef2f2;
+    border: 1.5px solid #fecaca;
+    color: #991b1b;
+  }
+
+  .form-alert__icon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .form-alert__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ─── Form Inputs & Fields ──────────────────────────────────── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 580px) {
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #14264d;
+    margin-bottom: 0.375rem;
+    display: block;
+  }
+
+  .required-mark {
+    color: #dc2626;
+    margin-left: 0.2rem;
+  }
+
+  .optional-mark {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 400;
+    margin-left: 0.25rem;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: 0.9375rem;
+    color: #14264d;
+    background-color: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.6875rem 0.875rem;
+    line-height: 1.5;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+    box-sizing: border-box;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  .form-input:hover,
+  .form-textarea:hover {
+    border-color: #cbd5e1;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: #245be8;
+    box-shadow: 0 0 0 3px rgba(36, 91, 232, 0.12);
+  }
+
+  .form-input.is-invalid,
+  .form-textarea.is-invalid {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+  }
+
+  .form-input.is-invalid:focus,
+  .form-textarea.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .field-error {
+    font-size: 0.75rem;
+    color: #dc2626;
+    margin-top: 0.35rem;
+    line-height: 1.4;
+    min-height: 1rem;
+    display: none;
+  }
+
+  .field-error.is-visible {
+    display: block;
+    animation: fadeIn 0.15s ease-out;
+  }
+
+  /* ─── Form Actions ──────────────────────────────────────────── */
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 540px) {
+    .form-actions {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .contact-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .contact-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .submit-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+
+  .submit-spinner[hidden] {
+    display: none;
+  }
+
+  .submit-arrow {
+    transition: transform 0.15s ease;
+  }
+
+  .contact-submit-btn:hover:not(:disabled) .submit-arrow {
+    transform: translateX(3px);
+  }
+
+  .form-privacy-note {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 540px) {
+    .contact-submit-btn {
+      width: 100%;
+    }
+    .form-privacy-note {
+      text-align: center;
+    }
+  }
+
+  /* ─── Email Card & Topics ───────────────────────────────────── */
   .contact-email-card {
     display: flex;
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.5rem;
-    background: #EAF2FF;
-    border: 1.5px solid #BFDBFE;
+    background: #eaf2ff;
+    border: 1.5px solid #bfdbfe;
     border-radius: 12px;
+    min-width: 0;
   }
 
   .contact-email-card__icon {
@@ -153,30 +643,38 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
 
   .contact-email-card__label {
     font-size: 0.8125rem;
-    color: #64748B;
+    color: #64748b;
     margin: 0 0 0.25rem 0;
   }
 
   .contact-email-card__address {
     font-size: 1.0625rem;
     font-weight: 600;
-    color: #245BE8;
+    color: #245be8;
     text-decoration: none;
     transition: color 0.15s ease;
+    word-break: break-all;
   }
 
-  .contact-email-card__address:hover { color: #14264D; text-decoration: underline; }
+  .contact-email-card__address:hover {
+    color: #14264d;
+    text-decoration: underline;
+  }
 
-  .contact-email-placeholder {
-    padding: 1.25rem;
-    background: #F5F8FF;
-    border: 1px solid #E2E8F0;
+  .contact-topics {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    min-width: 0;
   }
 
-  .contact-email-placeholder p { font-size: 0.9375rem; color: #64748B; margin: 0; }
-
-  .contact-topics h3 { font-size: 0.9375rem; font-weight: 700; color: #14264D; margin: 0 0 0.75rem 0; }
+  .contact-topics h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #14264d;
+    margin: 0 0 0.75rem 0;
+  }
 
   .contact-topics ul {
     padding-left: 1.25rem;
@@ -186,30 +684,52 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
     gap: 0.4375rem;
   }
 
-  .contact-topics li { font-size: 0.9375rem; color: #64748B; line-height: 1.5; }
+  .contact-topics li {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.5;
+  }
 
-  .contact-context { display: flex; flex-direction: column; gap: 1.25rem; }
+  /* ─── Context Cards & Image ─────────────────────────────────── */
+  .contact-context {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+  }
 
   .context-card {
     background: white;
-    border: 1.5px solid #E2E8F0;
+    border: 1.5px solid #e2e8f0;
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    min-width: 0;
   }
 
-  .context-card h3 { font-size: 0.9375rem; font-weight: 700; color: #14264D; margin: 0; }
+  .context-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #14264d;
+    margin: 0;
+  }
 
-  .context-card p { font-size: 0.9375rem; color: #64748B; line-height: 1.65; margin: 0; }
+  .context-card p {
+    font-size: 0.9375rem;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0;
+  }
 
   .contact-image-card {
     background: white;
-    border: 1.5px solid #E2E8F0;
+    border: 1.5px solid #e2e8f0;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    min-width: 0;
   }
 
   .contact-image {
@@ -221,11 +741,319 @@ const contactEmail = import.meta.env.CONTACT_EMAIL as string | undefined;
 
   .contact-image-caption {
     padding: 0.625rem 1rem;
-    background: #F8FAFC;
-    border-top: 1px solid #E2E8F0;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
     font-size: 0.75rem;
     font-weight: 500;
-    color: #64748B;
+    color: #64748b;
     line-height: 1.4;
   }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 </style>
+
+<script>
+  interface CF7InvalidField {
+    field: string;
+    message: string;
+    idref?: string | null;
+    error_id?: string;
+  }
+
+  interface CF7Response {
+    contact_form_id: number;
+    status:
+      | "mail_sent"
+      | "validation_failed"
+      | "mail_failed"
+      | "spam"
+      | "aborted"
+      | string;
+    message: string;
+    invalid_fields?: CF7InvalidField[];
+  }
+
+  const form = document.getElementById(
+    "contact-form",
+  ) as HTMLFormElement | null;
+  const alertEl = document.getElementById(
+    "form-alert",
+  ) as HTMLDivElement | null;
+  const submitBtn = document.getElementById(
+    "submit-btn",
+  ) as HTMLButtonElement | null;
+  const submitSpinner = document.getElementById(
+    "submit-spinner",
+  ) as HTMLSpanElement | null;
+  const submitText = document.getElementById(
+    "submit-text",
+  ) as HTMLSpanElement | null;
+  const submitArrow = document.getElementById(
+    "submit-arrow",
+  ) as SVGElement | null;
+
+  // Field element references
+  const fields = {
+    "your-name": {
+      input: document.getElementById("contact-name") as HTMLInputElement | null,
+      error: document.getElementById(
+        "error-your-name",
+      ) as HTMLSpanElement | null,
+    },
+    "your-phone": {
+      input: document.getElementById(
+        "contact-phone",
+      ) as HTMLInputElement | null,
+      error: document.getElementById(
+        "error-your-phone",
+      ) as HTMLSpanElement | null,
+    },
+    "your-email": {
+      input: document.getElementById(
+        "contact-email",
+      ) as HTMLInputElement | null,
+      error: document.getElementById(
+        "error-your-email",
+      ) as HTMLSpanElement | null,
+    },
+    "your-subject": {
+      input: document.getElementById(
+        "contact-subject",
+      ) as HTMLInputElement | null,
+      error: document.getElementById(
+        "error-your-subject",
+      ) as HTMLSpanElement | null,
+    },
+    "your-message": {
+      input: document.getElementById(
+        "contact-message",
+      ) as HTMLTextAreaElement | null,
+      error: document.getElementById(
+        "error-your-message",
+      ) as HTMLSpanElement | null,
+    },
+  };
+
+  function showAlert(message: string, type: "success" | "error") {
+    if (!alertEl) return;
+    alertEl.className = `form-alert form-alert--${type}`;
+    alertEl.hidden = false;
+
+    const iconSvg =
+      type === "success"
+        ? `<svg class="form-alert__icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/><path d="M5.5 9.5L7.5 11.5L12.5 6.5" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        : `<svg class="form-alert__icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/><path d="M9 5.5V9.5M9 12.5H9.01" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+    alertEl.innerHTML = `
+      ${iconSvg}
+      <div class="form-alert__text">${escapeHtml(message)}</div>
+    `;
+
+    // Scroll alert smoothly into view if offscreen
+    alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function hideAlert() {
+    if (!alertEl) return;
+    alertEl.hidden = true;
+    alertEl.innerHTML = "";
+  }
+
+  function setFieldError(fieldName: string, message: string) {
+    const fieldObj = fields[fieldName as keyof typeof fields];
+    if (fieldObj && fieldObj.input && fieldObj.error) {
+      fieldObj.input.classList.add("is-invalid");
+      fieldObj.error.textContent = message;
+      fieldObj.error.classList.add("is-visible");
+    }
+  }
+
+  function clearAllErrors() {
+    hideAlert();
+    Object.values(fields).forEach((fieldObj) => {
+      if (fieldObj.input) {
+        fieldObj.input.classList.remove("is-invalid");
+      }
+      if (fieldObj.error) {
+        fieldObj.error.textContent = "";
+        fieldObj.error.classList.remove("is-visible");
+      }
+    });
+  }
+
+  function setLoading(loading: boolean) {
+    if (!submitBtn) return;
+    submitBtn.disabled = loading;
+    if (loading) {
+      if (submitSpinner) submitSpinner.hidden = false;
+      if (submitArrow) submitArrow.style.display = "none";
+      if (submitText) submitText.textContent = "Sending...";
+    } else {
+      if (submitSpinner) submitSpinner.hidden = true;
+      if (submitArrow) submitArrow.style.display = "";
+      if (submitText) submitText.textContent = "Send Message";
+    }
+  }
+
+  function escapeHtml(text: string): string {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Clear errors when the user begins typing in any field
+  Object.values(fields).forEach((fieldObj) => {
+    if (fieldObj.input) {
+      fieldObj.input.addEventListener("input", () => {
+        fieldObj.input?.classList.remove("is-invalid");
+        if (fieldObj.error) {
+          fieldObj.error.textContent = "";
+          fieldObj.error.classList.remove("is-visible");
+        }
+      });
+    }
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearAllErrors();
+
+    const endpoint = form.dataset.endpoint;
+    const formId = form.dataset.formId || "13";
+
+    if (!endpoint) {
+      showAlert(
+        "Form configuration error: Submission endpoint missing.",
+        "error",
+      );
+      return;
+    }
+
+    const nameVal = fields["your-name"].input?.value.trim() || "";
+    const phoneVal = fields["your-phone"].input?.value.trim() || "";
+    const emailVal = fields["your-email"].input?.value.trim() || "";
+    const subjectVal = fields["your-subject"].input?.value.trim() || "";
+    const messageVal = fields["your-message"].input?.value.trim() || "";
+
+    // Client-side quick validation for empty required fields
+    let hasClientError = false;
+    if (!nameVal) {
+      setFieldError("your-name", "Please enter your name.");
+      hasClientError = true;
+    }
+    if (!phoneVal) {
+      setFieldError("your-phone", "Please enter your phone number.");
+      hasClientError = true;
+    }
+    if (!emailVal) {
+      setFieldError("your-email", "Please enter your email address.");
+      hasClientError = true;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      setFieldError("your-email", "Please enter a valid email address.");
+      hasClientError = true;
+    }
+    if (!subjectVal) {
+      setFieldError("your-subject", "Please enter a subject.");
+      hasClientError = true;
+    }
+
+    if (hasClientError) {
+      showAlert("Please check the highlighted fields and try again.", "error");
+      return;
+    }
+
+    // Build FormData compliant with WordPress Contact Form 7
+    const formData = new FormData();
+    formData.append("_wpcf7", formId);
+    formData.append("_wpcf7_version", "6.0");
+    formData.append("_wpcf7_locale", "id_ID");
+    formData.append("_wpcf7_unit_tag", `wpcf7-f${formId}-o1`);
+    formData.append("_wpcf7_container_post", "0");
+
+    // Mapped form fields
+    formData.append("your-name", nameVal);
+    formData.append("your-phone", phoneVal);
+    formData.append("your-email", emailVal);
+    formData.append("your-subject", subjectVal);
+    formData.append("your-message", messageVal);
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (!response.ok && response.status !== 400 && response.status !== 422) {
+        // HTTP server error
+        throw new Error(`Server returned HTTP ${response.status}`);
+      }
+
+      const data: CF7Response = await response.json();
+
+      if (data.status === "mail_sent") {
+        showAlert(
+          data.message ||
+            "Thank you for your message! It has been sent successfully.",
+          "success",
+        );
+        form.reset();
+      } else if (data.status === "validation_failed") {
+        showAlert(
+          data.message ||
+            "One or more fields have an error. Please check and try again.",
+          "error",
+        );
+        if (Array.isArray(data.invalid_fields)) {
+          data.invalid_fields.forEach((item) => {
+            setFieldError(item.field, item.message);
+          });
+        }
+      } else if (data.status === "mail_failed") {
+        showAlert(
+          data.message ||
+            "Failed to send your message due to a mail server error. Please try again later or email us directly.",
+          "error",
+        );
+      } else if (data.status === "spam") {
+        showAlert(
+          data.message || "Submission could not be completed at this time.",
+          "error",
+        );
+      } else {
+        showAlert(
+          data.message ||
+            "An error occurred while submitting the form. Please try again.",
+          "error",
+        );
+      }
+    } catch (err) {
+      console.error("Contact form submission error:", err);
+      showAlert(
+        "Unable to submit the form due to a network or server communication error. Please try again or reach out to us by email.",
+        "error",
+      );
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
