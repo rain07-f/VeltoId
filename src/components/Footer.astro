@@ -46,6 +46,21 @@ const footerLinks = {
         <p class="footer-stage-note">
           Early-stage startup. Products and ecosystem are under active development.
         </p>
+        <div class="footer-contact">
+          <a href="mailto:info@velto.id" class="footer-contact-item" id="footer-email-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="13" rx="2" stroke="#60A5FA" stroke-width="1.75" fill="none"/>
+              <path d="M3 8L12 14L21 8" stroke="#60A5FA" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <span>info@velto.id</span>
+          </a>
+          <a href="tel:+6285155089897" class="footer-contact-item" id="footer-phone-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 4H9L11 9L8.5 10.5C9.57 12.67 11.33 14.43 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C9.72 21 3 14.28 3 6C3 4.9 3.9 4 5 4Z" stroke="#60A5FA" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span>085155089897</span>
+          </a>
+        </div>
       </div>
 
       <!-- Link Columns -->
@@ -125,6 +140,31 @@ const footerLinks = {
     color: #64748B;
     font-style: italic;
     margin: 0;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .footer-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-contact-item:hover {
+    color: #EAF2FF;
+  }
+
+  .footer-contact-item svg {
+    flex-shrink: 0;
   }
 
   .footer-links {

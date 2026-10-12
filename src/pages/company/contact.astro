@@ -207,43 +207,66 @@ const CF7_FEEDBACK_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-
             </form>
           </div>
 
-          <!-- Direct Email Fallback Option -->
-          {
-            contactEmail ? (
-              <div class="contact-email-card">
-                <div class="contact-email-card__icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <rect
-                      x="3"
-                      y="6"
-                      width="18"
-                      height="13"
-                      rx="2"
-                      stroke="#245BE8"
-                      stroke-width="1.5"
-                      fill="none"
-                    />
-                    <path
-                      d="M3 8L12 14L21 8"
-                      stroke="#245BE8"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <p class="contact-email-card__label">Prefer direct email?</p>
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    class="contact-email-card__address"
-                    id="contact-email-link"
-                  >
-                    {contactEmail}
-                  </a>
-                </div>
+          <!-- Official Direct Contact Information -->
+          <div class="contact-direct-grid">
+            <div class="contact-direct-card">
+              <div class="contact-direct-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="6"
+                    width="18"
+                    height="13"
+                    rx="2"
+                    stroke="#245BE8"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M3 8L12 14L21 8"
+                    stroke="#245BE8"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
               </div>
-            ) : null
-          }
+              <div>
+                <p class="contact-direct-card__label">Email Us</p>
+                <a
+                  href="mailto:info@velto.id"
+                  class="contact-direct-card__link"
+                  id="contact-email-link"
+                >
+                  info@velto.id
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-direct-card">
+              <div class="contact-direct-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 4H9L11 9L8.5 10.5C9.57 12.67 11.33 14.43 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C9.72 21 3 14.28 3 6C3 4.9 3.9 4 5 4Z"
+                    stroke="#245BE8"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+              <div>
+                <p class="contact-direct-card__label">Call / WhatsApp</p>
+                <a
+                  href="tel:+6285155089897"
+                  class="contact-direct-card__link"
+                  id="contact-phone-link"
+                >
+                  085155089897
+                </a>
+              </div>
+            </div>
+          </div>
 
           <!-- Topics List -->
           <div class="contact-topics">
@@ -618,22 +641,41 @@ const CF7_FEEDBACK_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-
     }
   }
 
-  /* ─── Email Card & Topics ───────────────────────────────────── */
-  .contact-email-card {
+  /* ─── Direct Contact Cards & Topics ─────────────────────────── */
+  .contact-direct-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 540px) {
+    .contact-direct-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-direct-card {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.25rem 1.5rem;
+    padding: 1.125rem 1.25rem;
     background: #eaf2ff;
     border: 1.5px solid #bfdbfe;
     border-radius: 12px;
     min-width: 0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .contact-email-card__icon {
+  .contact-direct-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px -2px rgba(36, 91, 232, 0.08);
+  }
+
+  .contact-direct-card__icon {
     flex-shrink: 0;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     background: white;
     border-radius: 10px;
     display: flex;
@@ -641,14 +683,17 @@ const CF7_FEEDBACK_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-
     justify-content: center;
   }
 
-  .contact-email-card__label {
-    font-size: 0.8125rem;
+  .contact-direct-card__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: #64748b;
-    margin: 0 0 0.25rem 0;
+    margin: 0 0 0.2rem 0;
   }
 
-  .contact-email-card__address {
-    font-size: 1.0625rem;
+  .contact-direct-card__link {
+    font-size: 0.9375rem;
     font-weight: 600;
     color: #245be8;
     text-decoration: none;
@@ -656,7 +701,7 @@ const CF7_FEEDBACK_ENDPOINT = `${WP_BASE_URL}/wp-json/contact-form-7/v1/contact-
     word-break: break-all;
   }
 
-  .contact-email-card__address:hover {
+  .contact-direct-card__link:hover {
     color: #14264d;
     text-decoration: underline;
   }
