@@ -2,15 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RoadmapStatus from '../../components/RoadmapStatus.astro';
 import CTASection from '../../components/CTASection.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
+import ProductScreenshot from '../../components/ProductScreenshot.astro';
 ---
 
 <BaseLayout
-  title="Velto POS — Point-of-Sale Under Redevelopment"
-  description="Velto POS is being redeveloped to support organized point-of-sale workflows, inventory management, cashier shifts, and outlet operations."
+  title="Velto POS — Point of Sale & Store Operations"
+  description="Velto POS connects the counter to product variants, stock, recipes and HPP, cashier shifts, customers, loyalty, and reporting. See the real product screens."
 >
-
-  <section class="pos-hero section">
+  <section class="pos-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
@@ -22,204 +21,557 @@ import SectionHeading from '../../components/SectionHeading.astro';
         </ol>
       </nav>
 
-      <div class="pos-hero__content">
-        <div class="pos-hero__badge-row">
-          <RoadmapStatus status="under-redevelopment" />
-        </div>
-        <h1>Building a more organized point-of-sale experience.</h1>
-        <p class="pos-hero__body">
-          Velto POS is being redeveloped from the ground up. The goal is a point-of-sale system designed around how retail and service businesses actually operate — with clear workflows for transactions, inventory, staff, and outlets.
-        </p>
-        <div class="pos-hero__actions">
-          <a href="https://pos.velto.id" class="btn btn-primary" target="_blank" rel="noopener noreferrer" id="pos-explore-btn">
-            Visit pos.velto.id
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a href="/company/contact/" class="btn btn-secondary" id="pos-contact-btn">Contact Us About Velto POS</a>
-        </div>
-        <p class="pos-availability-note">
-          Velto POS is under active redevelopment and is not yet ready for general commercial use.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interface Preview -->
-  <section class="section section--preview" aria-label="Velto POS Interface Preview">
-    <div class="container">
-      <div class="product-preview-wrapper">
-        <div class="mockup-frame">
-          <div class="mockup-bar">
-            <div class="mockup-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="mockup-address" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <rect x="2" y="5" width="8" height="6" rx="1" stroke="#64748B" stroke-width="1.2"/>
-                <path d="M4 5V3.5C4 2.4 4.9 1.5 6 1.5C7.1 1.5 8 2.4 8 3.5V5" stroke="#64748B" stroke-width="1.2"/>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <RoadmapStatus status="under-redevelopment" />
+          </div>
+          <h1>One point-of-sale platform for the whole store.</h1>
+          <p class="hero-body">
+            Velto POS connects what happens at the counter to everything behind it — products and variants, stock and raw materials, cashier shifts, customers, and the reports a manager checks the next morning.
+          </p>
+          <div class="hero-actions">
+            <a href="https://pos.velto.id" class="btn btn-primary" target="_blank" rel="noopener noreferrer" id="pos-explore-btn">
+              Visit pos.velto.id
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
-              <span>pos.velto.id/dashboard</span>
-            </div>
-            <span class="mockup-tag mockup-tag--redev">Under Redevelopment</span>
+            </a>
+            <a href="/company/contact/" class="btn btn-secondary" id="pos-contact-btn">Talk to us about Velto POS</a>
           </div>
-          <picture>
-            <source srcset="/images/products/velto-pos-dashboard.webp" type="image/webp" />
-            <img
-              src="/images/products/velto-pos-dashboard.png"
-              alt="Velto POS application selection dashboard showing sales, cashier, inventory, staff, and analytics workflows"
-              width="980"
-              height="499"
-              loading="lazy"
-              decoding="async"
-              class="dashboard-screenshot"
-            />
-          </picture>
-        </div>
-        <p class="preview-caption">
-          <strong>Velto POS Preview</strong> — Application selection and management interface under active codebase redevelopment.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- Product Vision -->
-  <section class="section" aria-labelledby="pos-vision-heading">
-    <div class="container">
-      <SectionHeading
-        eyebrow="What We're Building"
-        headline="Designed for how businesses actually operate."
-        align="left"
-      />
-      <div class="pos-features">
-        <div class="pos-feature">
-          <div class="pos-feature__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="5" width="18" height="14" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
-              <line x1="3" y1="9" x2="21" y2="9" stroke="#245BE8" stroke-width="1.5"/>
-              <rect x="6" y="12" width="4" height="3" rx="0.5" fill="#245BE8" opacity="0.4"/>
-              <rect x="12" y="12" width="4" height="3" rx="0.5" fill="#245BE8" opacity="0.4"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Point-of-sale workflows</h3>
-            <p>Transaction management, payment processing flows, and order handling — designed for clarity and speed at the point of sale.</p>
-          </div>
+          <ul class="hero-chips">
+            <li>Retail, F&amp;B &amp; services</li>
+            <li>Multi-outlet</li>
+            <li>Cash, transfer, QRIS &amp; gateway</li>
+            <li>58 mm &amp; A4 receipts</li>
+          </ul>
         </div>
 
-        <div class="pos-feature">
-          <div class="pos-feature__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="4" width="18" height="17" rx="2" stroke="#245BE8" stroke-width="1.5" fill="none"/>
-              <line x1="7" y1="9" x2="17" y2="9" stroke="#245BE8" stroke-width="1.25"/>
-              <line x1="7" y1="13" x2="17" y2="13" stroke="#245BE8" stroke-width="1.25"/>
-              <line x1="7" y1="17" x2="12" y2="17" stroke="#245BE8" stroke-width="1.25"/>
-              <path d="M3 8L5 8" stroke="#245BE8" stroke-width="1.25" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Inventory management</h3>
-            <p>Product catalogues, stock tracking, and inventory adjustments — integrated with point-of-sale operations to reduce manual reconciliation.</p>
-          </div>
-        </div>
-
-        <div class="pos-feature">
-          <div class="pos-feature__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8" r="4" stroke="#245BE8" stroke-width="1.5" fill="none"/>
-              <path d="M4 20C4 16.7 7.6 14 12 14C16.4 14 20 16.7 20 20" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Cashier shift management</h3>
-            <p>Opening balances, shift summaries, and cashier-level reporting to give businesses clear visibility into daily operations.</p>
-          </div>
-        </div>
-
-        <div class="pos-feature">
-          <div class="pos-feature__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M3 10L3 21M9 7V21M15 14V21M21 3V21" stroke="#245BE8" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Outlet operations</h3>
-            <p>Support for managing multiple outlets under a single account — with outlet-level reporting and centralized product management where applicable.</p>
-          </div>
+        <div class="hero-visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-terminal.webp"
+            png="/images/products/velto-pos/velto-pos-terminal.png"
+            alt="Velto POS terminal with a product catalogue and category filters on the left, and a cart with a coffee order, customer selector, tax summary, and Pay button on the right"
+            width={1400}
+            height={875}
+            address="pos.velto.id/pos"
+            caption="The cashier terminal: product catalogue and category filters on the left, cart and payment actions on the right."
+            eager
+          />
         </div>
       </div>
-      <p class="pos-feature-note">
-        The capabilities listed above represent the intended direction for Velto POS. Not all capabilities are available in the current development version.
+
+      <p class="shot-note">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.25" stroke="#245BE8" stroke-width="1.4"></circle>
+          <path d="M9 8.25V12.5" stroke="#245BE8" stroke-width="1.4" stroke-linecap="round"></path>
+          <circle cx="9" cy="5.75" r="0.9" fill="#245BE8"></circle>
+        </svg>
+        <span>
+          Every image on this page is a screenshot of the Velto POS application itself — no mockups, no stock renders. The store shown is a demo tenant with sample products and customers. Velto POS is still under active redevelopment and is not yet available for general commercial onboarding, so screens reflect the current build and may change before release.
+        </span>
       </p>
     </div>
   </section>
 
-  <!-- Status Section -->
-  <section class="section section--soft" aria-labelledby="pos-status-heading">
+  <!-- Merchant dashboard -->
+  <section class="section" aria-labelledby="dashboard-heading">
     <div class="container">
-      <div class="pos-status-grid">
-        <div>
-          <h2 id="pos-status-heading">Where we are now.</h2>
-          <p>The existing Velto POS codebase is being rewritten. The redevelopment is focused on establishing a clear, well-structured foundation before expanding to the full feature set described above.</p>
-          <p>We are not announcing a launch date at this time. The product will be introduced when it is ready — not before.</p>
+      <div class="showcase">
+        <div class="showcase__copy">
+          <p class="eyebrow">The merchant view</p>
+          <h2 id="dashboard-heading">Every operating number on one screen.</h2>
+          <p class="showcase__lead">
+            The dashboard answers the first question of the day — what has the store done so far — and puts the rest of the operation one tile away.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Daily KPIs.</strong> Today's net sales with transaction count, active register shifts and their duration, refunds, and the outlet you are working in.</li>
+            <li><strong>Applications &amp; Tools launcher.</strong> Modules grouped into Sales &amp; Cashier, Dashboard &amp; Analytics, Finance &amp; Accounting, Staff &amp; HR Management, Inventory &amp; Catalog, CRM &amp; Marketing, and System &amp; Support — shown according to role and plan.</li>
+            <li><strong>Role-aware navigation.</strong> Owners and managers get the full operational sidebar; a cashier sees four items: dashboard, POS, current shift, and transaction history.</li>
+            <li><strong>Cashier workspace.</strong> Personal sales, shift status, average transaction value, opening drawer cash, shift duration, and the last five receipts — with direct actions to open the terminal or close the shift.</li>
+          </ul>
         </div>
-        <div class="pos-timeline">
-          <div class="timeline-item timeline-item--done">
-            <div class="timeline-dot"></div>
-            <div>
-              <strong>Legacy codebase reviewed</strong>
-              <span>Prior version assessed; redevelopment initiated</span>
-            </div>
-          </div>
-          <div class="timeline-item timeline-item--active">
-            <div class="timeline-dot"></div>
-            <div>
-              <strong>Redevelopment in progress</strong>
-              <span>New architecture and core workflows being built</span>
-            </div>
-          </div>
-          <div class="timeline-item timeline-item--future">
-            <div class="timeline-dot"></div>
-            <div>
-              <strong>Feature expansion</strong>
-              <span>Inventory, shifts, and reporting capabilities</span>
-            </div>
-          </div>
-          <div class="timeline-item timeline-item--future">
-            <div class="timeline-dot"></div>
-            <div>
-              <strong>Availability</strong>
-              <span>To be announced when ready</span>
-            </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-merchant-dashboard.webp"
+            png="/images/products/velto-pos/velto-pos-merchant-dashboard.png"
+            alt="Velto POS merchant dashboard showing today's net sales, register shift count, refunds, active outlet, and an Applications and Tools launcher grouped by business function"
+            width={1600}
+            height={1596}
+            address="pos.velto.id/dashboard"
+            caption="Merchant dashboard: daily KPIs, active outlet, and the Applications & Tools launcher."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout & payments -->
+  <section class="section section--soft" aria-labelledby="checkout-heading">
+    <div class="container">
+      <div class="showcase showcase--reverse">
+        <div class="showcase__copy">
+          <p class="eyebrow">Checkout</p>
+          <h2 id="checkout-heading">From cart to paid, without leaving the screen.</h2>
+          <p class="showcase__lead">
+            The cart holds the context of the sale — who is buying, what was ordered, what is owed — and hands it straight to the payment step.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Find the item fast.</strong> Search by name or SKU, scan a barcode (on retail business types), or filter with category pills; product cards show the price and remaining stock at the active outlet, and items with zero stock cannot be added.</li>
+            <li><strong>Variants and selling units.</strong> Multi-variant products open a picker for size or flavour; retail products can also be sold by pack or carton through unit conversion.</li>
+            <li><strong>Customer, notes, tax.</strong> Attach a walk-in or member customer, add order notes such as a table number, and see subtotal plus PPN before taking payment.</li>
+            <li><strong>Discounts before the total.</strong> Apply a coupon code, or redeem member loyalty points when the balance meets the minimum redemption rule.</li>
+            <li><strong>Four payment channels.</strong> Cash with quick denominations and live change calculation, bank transfer with the outlet's account list, manual QRIS with an amount-specific payload, or Tripay gateway with virtual account, QRIS, and e-wallet channels.</li>
+            <li><strong>Open bills for F&amp;B.</strong> Park a table's order as a draft that reserves stock, then resume it from the Open Bills list when the guest is ready to pay.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-payment-confirmation.webp"
+            png="/images/products/velto-pos/velto-pos-payment-confirmation.png"
+            alt="Velto POS payment confirmation dialog with the bill total, cash and non-cash payment method options, quick cash amounts, and a confirm and pay button"
+            width={1200}
+            height={750}
+            address="pos.velto.id/pos/checkout"
+            caption="Payment confirmation: bill total, cash entry with quick amounts, live change, and the confirm action."
+          />
+        </div>
+      </div>
+
+      <div class="rec-grid">
+        <div class="rec-card">
+          <h3>58 mm thermal receipt</h3>
+          <p>Prints to a POS58 printer through the browser with long product names wrapped so they never collide with prices, and the receipt preview can switch between 58 mm and 80 mm paper widths. Silent printing runs through a browser kiosk-printing setup on the till machine.</p>
+        </div>
+        <div class="rec-card">
+          <h3>A4 PDF invoice</h3>
+          <p>A full-width invoice document for corporate customers, reimbursements, and admin archives — one click from the success dialog or the order page.</p>
+        </div>
+        <div class="rec-card">
+          <h3>Digital receipt</h3>
+          <p>Send a signed receipt link over WhatsApp or email when digital receipts are enabled on the plan, so the customer keeps their own copy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="section" aria-labelledby="catalogue-heading">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase__copy">
+          <p class="eyebrow">Catalogue</p>
+          <h2 id="catalogue-heading">A catalogue that matches how you actually sell.</h2>
+          <p class="showcase__lead">
+            One product record carries everything the counter, the stock ledger, and the reports need — without duplicating data across spreadsheets.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Two product types.</strong> Direct products deduct their own stock per sale; recipe products derive availability from the raw materials behind them.</li>
+            <li><strong>Variants done properly.</strong> Each variant carries its own SKU, selling price, and cost, and appears as a separate line in stock and margin reports.</li>
+            <li><strong>Selling units for retail.</strong> Single-variant products can be sold by pack or carton with a conversion factor, while stock stays counted in base units.</li>
+            <li><strong>Clear lifecycle.</strong> Switch a product to inactive to stop selling it, archive it instead of deleting it, and restore it later — with batch actions when bulk management is enabled on the plan.</li>
+            <li><strong>Categories that keep the grid short.</strong> Manage categories from the catalogue and use them to filter the cashier's product grid.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-product-catalog.webp"
+            png="/images/products/velto-pos/velto-pos-product-catalog.png"
+            alt="Velto POS product catalogue with status tabs, search and filters, and variant rows expanded to show per-variant pricing, stock, and recipe actions"
+            width={1400}
+            height={1039}
+            address="pos.velto.id/admin/products"
+            caption="Product catalogue with variants expanded: per-variant price, stock, and the recipe action for recipe-based items."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inventory -->
+  <section class="section section--soft" aria-labelledby="inventory-heading">
+    <div class="container">
+      <div class="showcase showcase--reverse">
+        <div class="showcase__copy">
+          <p class="eyebrow">Stock control</p>
+          <h2 id="inventory-heading">Stock that stays honest, outlet by outlet.</h2>
+          <p class="showcase__lead">
+            Stock levels are not a static list. They are the running result of every sale, adjustment, refund, and transfer — per outlet, with the reasoning attached.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Health at a glance.</strong> Healthy, low or critical, and out of stock are colour-coded per product, alongside the remaining days of stock at the selected outlet.</li>
+            <li><strong>Adjustments with a reason.</strong> Record stock in or stock out with a quantity and a note — supplier delivery, damaged packaging, or stock opname — and the balance updates immediately.</li>
+            <li><strong>Safety thresholds.</strong> Set a minimum per product so low stock is flagged before it reaches zero, instead of after.</li>
+            <li><strong>Transfers between outlets.</strong> Move stock from one outlet to another atomically: both sides are updated and referenced with a transfer number, and overdrawn transfers are rejected.</li>
+            <li><strong>A movement log you can audit.</strong> Every change records its source — POS sale, open bill, manual adjustment, refund, or transfer — with quantity and reference.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-inventory-stock-levels.webp"
+            png="/images/products/velto-pos/velto-pos-inventory-stock-levels.png"
+            alt="Velto POS stock levels page showing per-product stock quantities, days of stock remaining, health status indicators, and adjustment actions for the selected outlet"
+            width={1400}
+            height={916}
+            address="pos.velto.id/admin/inventory"
+            caption="Stock Levels for the selected outlet: quantity, days of stock, health status, and adjustment actions."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials & recipes -->
+  <section class="section" aria-labelledby="recipes-heading">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase__copy">
+          <p class="eyebrow">Materials &amp; HPP</p>
+          <h2 id="recipes-heading">Recipes that deduct their own ingredients.</h2>
+          <p class="showcase__lead">
+            For kitchens and coffee bars, the sale of a menu item is also a consumption of ingredients. Velto POS treats both as one transaction.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Units that fit purchasing.</strong> Each material has a base unit used in recipes (gram, millilitre, piece) and a purchase unit used at the supplier (kilogram, litre, carton), with the conversion ratio in between.</li>
+            <li><strong>Restocking that converts itself.</strong> Enter a purchase in kilograms and the stock converts to grams automatically, updating average cost and last purchase cost as it lands.</li>
+            <li><strong>Purchasing history.</strong> Each restock keeps its cost and supplier note, so material price movement stays traceable.</li>
+            <li><strong>Recipes per variant.</strong> Attach materials with quantities to a specific variant, and choose the cost basis — average, latest, highest, or lowest purchase cost.</li>
+            <li><strong>Live cost and margin.</strong> Estimated HPP and profit margin recalculate as ingredients change, so pricing decisions happen with the numbers in view.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-recipe-builder.webp"
+            png="/images/products/velto-pos/velto-pos-recipe-builder.png"
+            alt="Velto POS recipe builder for a product variant listing ingredient materials with quantities, cost basis selection, and calculated cost of goods and profit margin"
+            width={1200}
+            height={750}
+            address="pos.velto.id/admin/variants/recipe"
+            caption="Recipe builder: ingredient lines, cost basis, and the recalculated cost of goods and margin."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orders, receipts & refunds -->
+  <section class="section section--soft" aria-labelledby="orders-heading">
+    <div class="container">
+      <div class="showcase showcase--reverse">
+        <div class="showcase__copy">
+          <p class="eyebrow">Orders &amp; receipts</p>
+          <h2 id="orders-heading">Every sale traceable, every mistake reversible.</h2>
+          <p class="showcase__lead">
+            The order history is the store's paper trail. It is searchable, printable, and — when a transaction goes wrong — correctable by someone who is authorised to correct it.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Filter down to one receipt.</strong> Search by invoice number, date range, outlet, payment status, payment method, or cashier, with summary totals above the list.</li>
+            <li><strong>Preview, download, or open.</strong> A quick receipt preview without leaving the list, a one-click A4 PDF, or the full order page with the item-level breakdown.</li>
+            <li><strong>Reprint anything.</strong> Thermal receipts print at 58 mm or 80 mm from the receipt page, and digital receipts can be re-sent.</li>
+            <li><strong>Refund or void with an audit trail.</strong> Restricted to supervisor, manager, and super admin roles, with a mandatory reason; cashiers can view and reprint their outlet's orders but cannot reverse them.</li>
+            <li><strong>Stock and cash follow the reversal.</strong> Refunds return products and recipe ingredients to the original outlet's stock, and post a negative cash movement to the shift so the drawer expectation stays accurate.</li>
+            <li><strong>Clearly marked documents.</strong> A refunded order prints with a refund banner on the thermal receipt and a refund notice on the A4 invoice, and cannot be refunded a second time.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-order-detail.webp"
+            png="/images/products/velto-pos/velto-pos-order-detail.png"
+            alt="Velto POS order detail page with itemised products, totals, payment method and status, and actions to print the receipt, download the invoice, or send a digital copy"
+            width={1400}
+            height={1026}
+            address="pos.velto.id/orders/detail"
+            caption="Order detail: items, totals, payment status, and the actions to reprint, download, or send the receipt."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shifts -->
+  <section class="section" aria-labelledby="shifts-heading">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase__copy">
+          <p class="eyebrow">Shifts &amp; cash</p>
+          <h2 id="shifts-heading">Cash control from the first count to sign-off.</h2>
+          <p class="showcase__lead">
+            A shift is the unit of accountability in a store. Velto POS ties every cash sale, refund, and drawer movement to the person and the shift it belongs to.
+          </p>
+          <ul class="feature-list">
+            <li><strong>A shift starts deliberately.</strong> The cashier records opening drawer cash before the terminal unlocks — cashiers cannot take orders without an active shift.</li>
+            <li><strong>Optional face capture.</strong> When the plan enables it, a webcam capture is attached to the shift opening as identity evidence.</li>
+            <li><strong>Live drawer expectation.</strong> The active shift shows opening cash, total sales, refunds, expected cash, and the transactions taken during the shift.</li>
+            <li><strong>Closing by denomination.</strong> Notes and coins are counted line by line; the system totals the physical cash and calculates the variance against the expected amount.</li>
+            <li><strong>Tolerance and approval.</strong> A variance inside tolerance closes the shift immediately; anything outside it is flagged as pending approval, which only a supervisor or super admin can approve. An unattended shift can also be force-closed.</li>
+            <li><strong>Exports and audit trail.</strong> Shift recaps export to PDF, Excel, or CSV, and the audit trail records shift events and settings changes with sensitive values masked.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-shift-detail.webp"
+            png="/images/products/velto-pos/velto-pos-shift-detail.png"
+            alt="Velto POS active shift page showing opening drawer cash, total sales, refunds, expected cash in the drawer, and the transactions recorded during the shift"
+            width={1400}
+            height={810}
+            address="pos.velto.id/shift/current"
+            caption="Active shift: opening cash, sales and refunds, expected drawer cash, and the shift's transactions."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customers & loyalty -->
+  <section class="section section--soft" aria-labelledby="customers-heading">
+    <div class="container">
+      <div class="showcase showcase--reverse">
+        <div class="showcase__copy">
+          <p class="eyebrow">Customers &amp; loyalty</p>
+          <h2 id="customers-heading">Know who keeps coming back.</h2>
+          <p class="showcase__lead">
+            Member data lives where the transactions happen: the cashier selects the member at the counter, points accrue on the same receipt, and the owner sees the effect in the loyalty report.
+          </p>
+          <ul class="feature-list">
+            <li><strong>A usable customer directory.</strong> Total patrons, premium members, and average lifetime value, with tier, points, activity, and spend per customer.</li>
+            <li><strong>Membership tiers.</strong> Regular, Silver, Gold, and Platinum, each defined by a minimum point threshold and a stated benefit.</li>
+            <li><strong>Reward rules you control.</strong> Points earned per spend, the rupiah value of a point at redemption, the minimum points before redemption, and how many months points stay valid.</li>
+            <li><strong>Redemption at the counter.</strong> Eligible members can convert points into a discount during checkout, alongside coupon codes.</li>
+            <li><strong>Loyalty reporting.</strong> Points issued, tier upgrades, tracked patrons, distribution across tiers, and the customers holding the highest balances.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <div class="shot-stack">
+            <ProductScreenshot
+              webp="/images/products/velto-pos/velto-pos-customers.webp"
+              png="/images/products/velto-pos/velto-pos-customers.png"
+              alt="Velto POS customer directory with total patron and premium member statistics, membership tiers, point balances, and lifetime spend per customer"
+              width={1200}
+              height={750}
+              address="pos.velto.id/admin/customers"
+              caption="Customer directory: tier, point balance, and total spend per member."
+            />
+            <ProductScreenshot
+              webp="/images/products/velto-pos/velto-pos-loyalty.webp"
+              png="/images/products/velto-pos/velto-pos-loyalty.png"
+              alt="Velto POS loyalty report showing points issued, level upgrades, tracked patrons, tier distribution, and top customers for a selected date range"
+              width={1200}
+              height={863}
+              address="pos.velto.id/admin/loyalty/report"
+              caption="Loyalty report: points issued, tier upgrades, and the customers driving them."
+            />
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="section" aria-labelledby="reports-heading">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase__copy">
+          <p class="eyebrow">Reporting</p>
+          <h2 id="reports-heading">Reports a manager can act on.</h2>
+          <p class="showcase__lead">
+            Three reporting views sit under one menu — financial performance, profit and loss, and staff behaviour — all filtered by outlet and date range.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Financial &amp; sales intelligence.</strong> Gross versus net sales, gross profit after cost of goods, net profit after operating expenses, and a daily revenue trajectory for the period.</li>
+            <li><strong>Where the money came from.</strong> Payment-method breakdown, refunds and voids, top categories by revenue, and — when HPP tracking is on — profit margin per product variant.</li>
+            <li><strong>Profit &amp; loss statement.</strong> Revenue, cost of goods sold, operating expenses, and net operating profit, with a period-over-period comparison including percentage change.</li>
+            <li><strong>Staff performance.</strong> Completed shifts, sales generated, cash discrepancy recorded at shift close, refunds and voids, and a reliability indicator that drops when cash differences appear.</li>
+            <li><strong>Scheduled summaries.</strong> Recurring report emails can be configured in settings, while structured exports live in the shift module.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <ProductScreenshot
+            webp="/images/products/velto-pos/velto-pos-staff-performance.webp"
+            png="/images/products/velto-pos/velto-pos-staff-performance.png"
+            alt="Velto POS staff performance report listing each cashier with completed shifts, sales generated, cash discrepancy, refunds and voids, and a reliability rating"
+            width={1400}
+            height={875}
+            address="pos.velto.id/admin/reports/staff"
+            caption="Staff performance: shifts completed, sales generated, cash variance, and refunds per operator."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team & outlets -->
+  <section class="section section--soft" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="showcase showcase--reverse">
+        <div class="showcase__copy">
+          <p class="eyebrow">Team &amp; outlets</p>
+          <h2 id="team-heading">Access boundaries that hold up at closing time.</h2>
+          <p class="showcase__lead">
+            Every transaction, refund, and cash difference needs a name attached to it. Staff accounts, roles, and outlet assignments are what make that possible.
+          </p>
+          <ul class="feature-list">
+            <li><strong>One account per person.</strong> Super admin, manager, supervisor, and cashier roles, each with its own view of the system rather than a shared login behind the counter.</li>
+            <li><strong>Outlet assignment.</strong> Cashiers are mapped to the outlet they work in, so their transactions and shift discrepancies stay attributable.</li>
+            <li><strong>Per-user shift rules.</strong> Maximum concurrent open shifts, whether an active shift is mandatory before taking orders, and whether a supervisor may force-close that user's shift.</li>
+            <li><strong>Access withdrawn immediately.</strong> An account can be switched to revoked instead of deleted, and a staff member's Google SSO link can be unlinked on its own when someone leaves the Google account behind.</li>
+            <li><strong>Outlets as first-class records.</strong> Add an outlet with its name, address, and phone; deactivate it temporarily without erasing its sales history.</li>
+            <li><strong>Settings that bind it together.</strong> Receipt branding, HPP tracking, timezone (WIB, WITA, WIT), payment channels, PPN, and automatic report delivery.</li>
+          </ul>
+        </div>
+        <div class="showcase__visual">
+          <div class="shot-stack">
+            <ProductScreenshot
+              webp="/images/products/velto-pos/velto-pos-staff-access.webp"
+              png="/images/products/velto-pos/velto-pos-staff-access.png"
+              alt="Velto POS staff and access control page listing operators with their roles, assigned outlets, account status, and configuration actions"
+              width={1200}
+              height={750}
+              address="pos.velto.id/admin/users"
+              caption="Staff & access control: role, outlet assignment, status, and per-user configuration."
+            />
+            <ProductScreenshot
+              webp="/images/products/velto-pos/velto-pos-outlets.webp"
+              png="/images/products/velto-pos/velto-pos-outlets.png"
+              alt="Velto POS outlet management settings showing outlet cards with name, address, and an active toggle for each branch"
+              width={1200}
+              height={750}
+              address="pos.velto.id/admin/settings/outlets"
+              caption="Outlet management: branch details and an active toggle that keeps history intact."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="section" aria-labelledby="workflow-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Workflow</p>
+        <h2 id="workflow-heading">A trading day, start to finish.</h2>
+        <p class="section-head__body">
+          The modules are not separate tools bolted together. They follow the same sequence a store actually runs on, from unlocking the drawer to reading the month's profit and loss.
+        </p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">1</span>
+          <h3>Open the shift</h3>
+          <p>The cashier records opening drawer cash for their outlet. Until then, the terminal stays locked for cashier accounts.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">2</span>
+          <h3>Ring the sale</h3>
+          <p>Scan or search, choose the variant or selling unit, attach a member, and add the note the kitchen or workshop needs.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">3</span>
+          <h3>Take payment</h3>
+          <p>Cash, transfer, QRIS, or gateway. Coupons and member points are applied before the total is confirmed.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">4</span>
+          <h3>Hand over proof</h3>
+          <p>Print the 58 mm thermal receipt, download the A4 invoice, or send a signed digital receipt to the customer.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">5</span>
+          <h3>Close and reconcile</h3>
+          <p>Count the drawer by denomination, review the variance, and escalate for approval when it falls outside tolerance.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">6</span>
+          <h3>Review the day</h3>
+          <p>Check dashboard KPIs, profit and loss, staff performance, and loyalty movement before the next shift starts.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Fit -->
+  <section class="section section--soft" aria-labelledby="fit-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Where it fits</p>
+        <h2 id="fit-heading">Built for counters with real constraints.</h2>
+        <p class="section-head__body">
+          The same core, configured differently depending on what you sell and how many places you sell it.
+        </p>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-card">
+          <h3>Retail</h3>
+          <p>Barcode search, multi-unit selling by pack or carton, stock per outlet, low-stock thresholds, and a movement log that explains every change.</p>
+        </div>
+        <div class="fit-card">
+          <h3>Food &amp; beverage</h3>
+          <p>Menu variants, open bills that reserve stock, recipes with material-level costing, and restocking that converts purchase units into recipe units.</p>
+        </div>
+        <div class="fit-card">
+          <h3>Service businesses</h3>
+          <p>Transaction fields for the details a service sale needs — assigned staff, weight, plate number, or a device complaint — alongside memberships and points.</p>
+        </div>
+        <div class="fit-card">
+          <h3>Multi-outlet operators</h3>
+          <p>Outlet-scoped stock and shifts, atomic transfers with references on both sides, per-outlet reporting, and shift approval wherever cash differences appear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="section" aria-labelledby="status-heading">
+    <div class="container">
+      <div class="status-block">
+        <p class="eyebrow">Status</p>
+        <h2 id="status-heading">Where Velto POS stands.</h2>
+        <p>
+          The screens on this page come from the Velto POS application as it is built today: checkout, catalogue, stock, recipes, shifts, customers, and reporting run in the same system rather than as separate products.
+        </p>
+        <p>
+          Velto POS is still under active redevelopment and is not offered for general commercial onboarding yet. We are not publishing a launch date on this page, and nothing here should be read as a roadmap commitment — where a workflow is described, it exists in the current build rather than in a plan.
+        </p>
+        <p>
+          Some capabilities depend on the subscription plan: stock transfers, HPP and recipes, customer lists, loyalty reporting, digital receipts, bulk product management, staff analytics, and shift management. If one of those decides your evaluation, ask us and we will confirm what applies to your case.
+        </p>
+        <a href="/company/contact/" class="btn btn-primary" id="pos-status-contact">Ask us about Velto POS</a>
       </div>
     </div>
   </section>
 
   <CTASection
-    headline="Questions about Velto POS?"
-    body="If Velto POS is relevant to your business, we'd like to hear about your operational context. Reach out to share your use case."
-    primaryCta={{ label: 'Contact Us About Velto POS', href: '/company/contact/' }}
+    headline="Could Velto POS fit your operation?"
+    body="Tell us how your counters, outlets, and stock actually work today. We will be straight with you about what Velto POS does now — and what it does not."
+    primaryCta={{ label: 'Contact Us', href: '/company/contact/' }}
     secondaryCta={{ label: 'Explore All Products', href: '/products/' }}
     variant="blue"
   />
 
 </BaseLayout>
 
+
 <style>
+  /* ─── Hero ────────────────────────────────────────────────── */
   .pos-hero {
     background: linear-gradient(160deg, #F5F8FF 0%, #ffffff 70%);
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .pos-hero {
+      padding-top: 3.5rem;
+      padding-bottom: 5rem;
+    }
   }
 
   .breadcrumb ol {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     list-style: none;
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 2rem 0;
     padding: 0;
     font-size: 0.875rem;
     color: #94A3B8;
@@ -235,202 +587,372 @@ import SectionHeading from '../../components/SectionHeading.astro';
     color: #245BE8;
   }
 
-  .pos-hero__content {
-    max-width: 56ch;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
   }
 
-  .pos-hero__badge-row {
-    margin-bottom: 0.25rem;
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.125rem;
   }
 
   h1 {
-    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-size: clamp(2rem, 4.4vw, 3rem);
     font-weight: 800;
     color: #14264D;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
     margin: 0;
   }
 
-  .pos-hero__body {
-    font-size: 1.125rem;
+  .hero-body {
+    font-size: 1.0625rem;
+    color: #475569;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 54ch;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-body {
+      font-size: 1.125rem;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+  }
+
+  .hero-chips li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #14264D;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 99px;
+    padding: 0.3rem 0.7rem;
+    line-height: 1.4;
+  }
+
+  .shot-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 3rem 0 0 0;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border: 1px solid #DBE7FF;
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: #475569;
+  }
+
+  .shot-note svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  @media (max-width: 420px) {
+    .hero-actions {
+      width: 100%;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ─── Section layout ──────────────────────────────────────── */
+  .section--soft {
+    background: #F5F8FF;
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+    font-weight: 700;
+    color: #14264D;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .section-head__body {
+    font-size: 1rem;
     color: #64748B;
     line-height: 1.7;
     margin: 0;
   }
 
-  .pos-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .pos-availability-note {
-    font-size: 0.8125rem;
-    color: #94A3B8;
-    font-style: italic;
-    margin: 0;
-  }
-
-  /* Features */
-  .pos-features {
+  .showcase {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
+    gap: 2rem;
+    align-items: start;
   }
 
-  @media (min-width: 640px) {
-    .pos-features {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 960px) {
+    .showcase {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .showcase--reverse > .showcase__copy {
+      order: 2;
     }
   }
 
-  .pos-feature {
+  .showcase__copy {
     display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    padding: 1.5rem;
-    background: white;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 12px;
+    flex-direction: column;
+    gap: 0.875rem;
   }
 
-  .pos-feature__icon {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    background: #EAF2FF;
-    border-radius: 10px;
-    display: flex;
+  .showcase__copy h2 {
+    font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+    font-weight: 700;
+    color: #14264D;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .showcase__lead {
+    font-size: 1rem;
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+  }
+
+  .feature-list li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  .feature-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #245BE8;
+  }
+
+  .feature-list strong {
+    color: #14264D;
+    font-weight: 600;
+  }
+
+  .shot-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+
+  /* ─── Receipt formats ─────────────────────────────────────── */
+  .rec-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .rec-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .rec-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+
+  .rec-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0 0 0.375rem 0;
+  }
+
+  .rec-card p {
+    font-size: 0.875rem;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ─── Workflow steps ──────────────────────────────────────── */
+  .steps {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin: 2.5rem 0 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .step {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+
+  .step__num {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #EAF2FF;
+    color: #245BE8;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 0.875rem;
   }
 
-  .pos-feature h3 {
+  .step h3 {
     font-size: 1rem;
     font-weight: 700;
     color: #14264D;
     margin: 0 0 0.375rem 0;
   }
 
-  .pos-feature p {
+  .step p {
+    font-size: 0.9rem;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ─── Fit grid ────────────────────────────────────────────── */
+  .fit-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .fit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .fit-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .fit-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+
+  .fit-card h3 {
     font-size: 0.9375rem;
+    font-weight: 700;
+    color: #14264D;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .fit-card p {
+    font-size: 0.875rem;
     color: #64748B;
     line-height: 1.65;
     margin: 0;
   }
 
-  .pos-feature-note {
-    font-size: 0.8125rem;
-    color: #94A3B8;
-    font-style: italic;
-    margin-top: 1.5rem;
-    padding: 0.75rem 1rem;
-    background: #F5F8FF;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
+  /* ─── Status ──────────────────────────────────────────────── */
+  .status-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 64ch;
   }
 
-  /* Status */
-  .section--soft { background: #F5F8FF; }
-
-  .pos-status-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  @media (min-width: 768px) {
-    .pos-status-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+  .status-block h2 {
+    font-size: clamp(1.625rem, 3.2vw, 2.125rem);
     font-weight: 700;
     color: #14264D;
-    margin: 0 0 1rem 0;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin: 0;
   }
 
-  .pos-status-grid p {
+  .status-block p:not(.eyebrow) {
     font-size: 1rem;
     color: #64748B;
     line-height: 1.7;
-    margin: 0 0 1rem 0;
+    margin: 0;
   }
 
-  .pos-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    background: white;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 1.5rem;
-  }
-
-  .timeline-item {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    padding-bottom: 1.25rem;
-    position: relative;
-  }
-
-  .timeline-item:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: 0.4375rem;
-    top: 1.25rem;
-    bottom: 0;
-    width: 1.5px;
-    background: #E2E8F0;
-  }
-
-  .timeline-item--active::after {
-    background: #BFDBFE !important;
-  }
-
-  .timeline-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-    background: #E2E8F0;
-    border: 2px solid #94A3B8;
-  }
-
-  .timeline-item--done .timeline-dot {
-    background: #245BE8;
-    border-color: #245BE8;
-  }
-
-  .timeline-item--active .timeline-dot {
-    background: white;
-    border-color: #245BE8;
-    box-shadow: 0 0 0 3px #EAF2FF;
-  }
-
-  .timeline-item strong {
-    display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: #172033;
-  }
-
-  .timeline-item--future strong {
-    color: #94A3B8;
-  }
-
-  .timeline-item span {
-    font-size: 0.8125rem;
-    color: #94A3B8;
+  .status-block .btn {
+    margin-top: 0.5rem;
   }
 </style>

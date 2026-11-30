@@ -1,0 +1,102 @@
+---
+export interface Props {
+  /** WebP source path, e.g. /images/products/velto-pos/velto-pos-terminal.webp */
+  webp: string;
+  /** PNG fallback path */
+  png: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Cosmetic application route shown in the mockup bar */
+  address: string;
+  caption: string;
+  /** Label in the mockup bar */
+  tag?: string;
+  /** Load immediately (use for the hero visual) */
+  eager?: boolean;
+}
+
+const {
+  webp,
+  png,
+  alt,
+  width,
+  height,
+  address,
+  caption,
+  tag = 'Product screenshot',
+  eager = false,
+} = Astro.props;
+---
+
+<figure class="shot">
+  <div class="mockup-frame">
+    <div class="mockup-bar">
+      <div class="mockup-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="mockup-address" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <rect x="2" y="5" width="8" height="6" rx="1" stroke="#64748B" stroke-width="1.2"></rect>
+          <path d="M4 5V3.5C4 2.4 4.9 1.5 6 1.5C7.1 1.5 8 2.4 8 3.5V5" stroke="#64748B" stroke-width="1.2"></path>
+        </svg>
+        <span class="mockup-address__text">{address}</span>
+      </div>
+      <span class="mockup-tag mockup-tag--dev">{tag}</span>
+    </div>
+    <picture>
+      <source srcset={webp} type="image/webp" />
+      <img
+        src={png}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : 'auto'}
+        class="shot-img"
+      />
+    </picture>
+  </div>
+  <figcaption class="shot-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #F8FAFC;
+  }
+
+  .mockup-address {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mockup-address__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shot-caption {
+    font-size: 0.8125rem;
+    color: #64748B;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .mockup-tag {
+      display: none;
+    }
+  }
+</style>
