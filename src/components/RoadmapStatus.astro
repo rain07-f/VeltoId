@@ -1,13 +1,18 @@
 ---
 export interface Props {
-  status: 'under-redevelopment' | 'in-development' | 'coming-soon';
+  status: 'available' | 'under-redevelopment' | 'in-development' | 'coming-soon';
 }
 
 const { status } = Astro.props;
 
 const statusMap = {
+  available: {
+    label: 'Available',
+    class: 'badge-available',
+    dot: '#059669',
+  },
   'under-redevelopment': {
-    label: 'Under Redevelopment',
+    label: 'In Development',
     class: 'badge-redevelopment',
     dot: '#1D4ED8',
   },
@@ -17,7 +22,7 @@ const statusMap = {
     dot: '#C2610C',
   },
   'coming-soon': {
-    label: 'Coming Soon',
+    label: 'Planned',
     class: 'badge-coming',
     dot: '#059669',
   },

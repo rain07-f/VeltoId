@@ -9,9 +9,11 @@ export interface Props {
   ctaHref: string;
   internalHref: string;
   icon: 'pos' | 'wpdash';
+  audience?: string;
+  benefits?: string[];
 }
 
-const { name, status, description, ctaLabel, ctaHref, internalHref, icon } = Astro.props;
+const { name, status, description, ctaLabel, ctaHref, internalHref, icon, audience = '', benefits = [] } = Astro.props;
 ---
 
 <article class="product-card">
@@ -50,6 +52,12 @@ const { name, status, description, ctaLabel, ctaHref, internalHref, icon } = Ast
   <div class="product-card__body">
     <h3>{name}</h3>
     <p>{description}</p>
+    {audience && <p class="product-card__audience"><strong>For:</strong> {audience}</p>}
+    {benefits.length > 0 && (
+      <ul class="product-card__benefits">
+        {benefits.map((benefit) => <li>{benefit}</li>)}
+      </ul>
+    )}
   </div>
 
   <div class="product-card__footer">
@@ -106,6 +114,42 @@ const { name, status, description, ctaLabel, ctaHref, internalHref, icon } = Ast
     color: #64748B;
     line-height: 1.65;
     margin: 0;
+  }
+
+  .product-card__body .product-card__audience {
+    margin-top: 0.75rem;
+    color: #475569;
+  }
+
+  .product-card__audience strong {
+    color: #14264D;
+  }
+
+  .product-card__benefits {
+    display: grid;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .product-card__benefits li {
+    color: #64748B;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+
+  .product-card__benefits li::before {
+    background: #245BE8;
+    border-radius: 999px;
+    content: '';
+    height: 5px;
+    left: 0;
+    position: absolute;
+    top: 0.55rem;
+    width: 5px;
   }
 
   .product-card__footer {

@@ -24,17 +24,17 @@ const recentPosts = await getRecentPosts(3);
           <p class="eyebrow">Building a Connected Business Platform</p>
           <h1 id="hero-headline">Building a better way to run business.</h1>
           <p class="hero-body">
-            Velto is developing a modular business software ecosystem designed to bring essential workflows closer together and help businesses work toward smarter operations.
+            Velto is building practical software for the work behind the counter: sales, stock, shifts, outlets, and the websites businesses depend on.
           </p>
           <div class="hero-actions">
-            <a href="#vision" class="btn btn-primary" id="hero-cta-primary">
-              Explore Our Vision
+            <a href="#products" class="btn btn-primary" id="hero-cta-primary">
+              Explore Products
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M7 2.5V11.5M7 11.5L3.5 8M7 11.5L10.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#products" class="btn btn-secondary" id="hero-cta-secondary">
-              Meet the Products
+            <a href="/company/contact/" class="btn btn-secondary" id="hero-cta-secondary">
+              Talk to the Team
             </a>
           </div>
         </div>
@@ -153,6 +153,8 @@ const recentPosts = await getRecentPosts(3);
           ctaHref="https://pos.velto.id"
           internalHref="/products/pos/"
           icon="pos"
+          audience="Retail, food & beverage, and service businesses managing daily sales and store operations."
+          benefits={['Keep checkout, stock, shifts, and outlet activity in one operational view.', 'Use genuine product screens to understand the current build.']}
         />
         <ProductCard
           name="WPDash"
@@ -162,7 +164,45 @@ const recentPosts = await getRecentPosts(3);
           ctaHref="https://wpdash.velto.id"
           internalHref="/products/wpdash/"
           icon="wpdash"
+          audience="Businesses and agencies responsible for more than one WordPress website."
+          benefits={['Bring site health, updates, and security visibility into one dashboard.', 'Review an early interface preview; customer onboarding is not yet available.']}
         />
+      </div>
+
+      <div class="wpdash-showcase pos-showcase" id="pos-showcase">
+        <div class="wpdash-showcase__grid">
+          <div class="wpdash-showcase__visual">
+            <div class="mockup-frame">
+              <div class="mockup-bar">
+                <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="mockup-address" aria-hidden="true"><span>pos.velto.id/pos</span></div>
+                <span class="mockup-tag mockup-tag--redev">In Development</span>
+              </div>
+              <picture>
+                <source srcset="/images/products/velto-pos/velto-pos-terminal.webp" type="image/webp" />
+                <img src="/images/products/velto-pos/velto-pos-terminal.png" alt="Velto POS terminal showing product catalogue, cart, customer selection, and payment actions" width="1400" height="875" loading="lazy" decoding="async" class="dashboard-screenshot" />
+              </picture>
+            </div>
+          </div>
+          <div class="wpdash-showcase__content">
+            <div class="wpdash-showcase__header">
+              <span class="mockup-tag mockup-tag--redev">In Development</span>
+              <span class="showcase-category">Product Spotlight</span>
+            </div>
+            <h3 class="wpdash-showcase__title">Keep the sale connected to the store.</h3>
+            <p class="wpdash-showcase__desc">Velto POS is being redeveloped around the daily handoff between cashier, inventory, shifts, and outlet operations.</p>
+            <div class="wpdash-showcase__pills">
+              <div class="showcase-pill"><span class="showcase-pill__dot"></span><span>Checkout &amp; payments</span></div>
+              <div class="showcase-pill"><span class="showcase-pill__dot"></span><span>Products &amp; inventory</span></div>
+              <div class="showcase-pill"><span class="showcase-pill__dot"></span><span>Shifts &amp; outlet control</span></div>
+            </div>
+            <div class="wpdash-showcase__actions">
+              <a href="/products/pos/" class="btn btn-primary" id="showcase-pos-details">Explore Velto POS Details</a>
+              <a href="https://pos.velto.id" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" id="showcase-pos-external">Visit pos.velto.id</a>
+            </div>
+            <p class="wpdash-showcase__disclaimer"><em>Genuine product preview from the current build. Velto POS is still under active redevelopment and is not yet available for general commercial onboarding.</em></p>
+          </div>
+        </div>
       </div>
 
       <!-- WPDash In-Depth Product Showcase -->
@@ -249,23 +289,23 @@ const recentPosts = await getRecentPosts(3);
     <div class="container">
       <SectionHeading
         eyebrow="How We Think About Software"
-        headline="Focused tools. A broader vision."
+        headline="Practical software, built transparently."
       />
       <div class="philosophy-grid">
         <div class="philosophy-block">
           <div class="philosophy-block__number" aria-hidden="true">01</div>
-          <h3>Purpose-built products</h3>
-          <p>Each product starts with a specific operational problem and a clear purpose. We believe focused tools solve real problems better than broad platforms that try to do everything at once.</p>
+          <h3>Early-stage, product-led</h3>
+          <p>Velto is an early-stage software company building focused products one workflow at a time, starting with problems businesses already face.</p>
         </div>
         <div class="philosophy-block">
           <div class="philosophy-block__number" aria-hidden="true">02</div>
-          <h3>Modular by design</h3>
-          <p>We are exploring a modular approach that can evolve with different business needs. Products are designed with future connectivity in mind, without forcing integration before it is ready.</p>
+          <h3>Problem-first decisions</h3>
+          <p>We prefer clear operational use cases over broad promises, then shape each product around the people who use it every day.</p>
         </div>
         <div class="philosophy-block">
           <div class="philosophy-block__number" aria-hidden="true">03</div>
-          <h3>Built with room to grow</h3>
-          <p>Our long-term direction is to make it easier for businesses to adopt the tools they need as their operations develop — without outgrowing their software.</p>
+          <h3>Honest roadmap</h3>
+          <p>We distinguish current builds from future direction, so visitors can see what is available, what is in development, and what remains planned.</p>
         </div>
       </div>
     </div>
@@ -402,6 +442,7 @@ const recentPosts = await getRecentPosts(3);
   </section>
 
   <!-- ─── RESOURCES / BLOG ─────────────────────────────────── -->
+  {recentPosts.length > 0 && (
   <section class="section section--soft" id="resources" aria-labelledby="resources-heading">
     <div class="container">
       <div class="resources-header">
@@ -453,11 +494,13 @@ const recentPosts = await getRecentPosts(3);
   </section>
 
   <!-- ─── CLOSING CTA ──────────────────────────────────────── -->
+  )}
+
   <CTASection
-    headline="Let's build better business software."
-    body="We're developing Velto with a long-term vision for more connected business operations. If our direction aligns with your interests, we'd like to hear from you."
-    primaryCta={{ label: 'Get in Touch', href: '/company/contact/' }}
-    secondaryCta={{ label: 'Explore the Roadmap', href: '/platform/' }}
+    headline="Find the right next step for your business."
+    body="Explore the products, review their current status, or contact the Velto team if you want to discuss a workflow or follow the roadmap."
+    primaryCta={{ label: 'Explore Products', href: '/products/' }}
+    secondaryCta={{ label: 'Contact Team', href: '/company/contact/' }}
     variant="navy"
   />
 
