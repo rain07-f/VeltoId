@@ -6,7 +6,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --force",
+    "dev:restart": "astro dev stop && astro dev --force",
     "build": "astro build",
     "preview": "astro preview",
     "verify:docs": "node scripts/verify-docs.mjs",
