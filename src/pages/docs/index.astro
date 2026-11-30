@@ -1,0 +1,49 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getDocs } from '../../lib/docs';
+
+const docs = await getDocs();
+---
+
+<DocsLayout
+  title="Dokumentasi Velto"
+  description="Pusat dokumentasi produk Velto. Saat ini tersedia panduan lengkap Velto POS untuk operasional toko."
+  category="mulai"
+  mode="hub"
+  updated="2026-11-25"
+>
+  <p class="docs-hub__eyebrow">Pusat Dokumentasi</p>
+  <h1 class="docs-hub__title">Dokumentasi Velto</h1>
+  <p class="docs-hub__lede">
+    Panduan produk Velto yang disusun dari manual pengguna resmi. Dokumentasi dipisahkan per produk agar setiap
+    panduan tetap fokus pada alur kerja penggunanya.
+  </p>
+
+  <div class="docs-hub__grid">
+    <a class="docs-hub__card docs-hub__card--link" href="/docs/pos/">
+      <div class="docs-hub__card-top">
+        <h2 class="docs-hub__card-title">Velto POS</h2>
+        <span class="docs-hub__card-count">{docs.length > 0 ? `${docs.length} artikel` : 'Belum tersedia'}</span>
+      </div>
+      <p class="docs-hub__card-desc">
+        Panduan lengkap manual pengguna: registrasi dan langganan, kasir, shift, katalog produk, inventaris, bahan
+        baku HPP, pelanggan, pesanan, laporan keuangan, dan tiket bantuan.
+      </p>
+    </a>
+
+    <a class="docs-hub__card docs-hub__card--link" href="/products/pos/">
+      <div class="docs-hub__card-top">
+        <h2 class="docs-hub__card-title">Velto POS — Halaman Produk</h2>
+        <span class="docs-hub__card-count">Ringkasan</span>
+      </div>
+      <p class="docs-hub__card-desc">
+        Lihat gambaran produk, tangkapan layar utama, dan status pengembangan Velto POS.
+      </p>
+    </a>
+  </div>
+
+  <div class="docs-hub__note">
+    <strong>Produk lain.</strong> Dokumentasi untuk WPDash dan modul Velto lainnya belum dipublikasikan. Halaman
+    ini akan diperbarui ketika panduan tersebut tersedia.
+  </div>
+</DocsLayout>

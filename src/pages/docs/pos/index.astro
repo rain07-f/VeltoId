@@ -1,0 +1,114 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import {
+  docPath,
+  formatUpdated,
+  getDocGroups,
+  getDocs,
+  getStartHere,
+  latestUpdate,
+} from '../../../lib/docs';
+
+const groups = await getDocGroups();
+const docs = await getDocs();
+const totalDocs = docs.length;
+const startHere = getStartHere(docs);
+const lastUpdated = latestUpdate(docs);
+const firstDoc = startHere[0]?.doc ?? docs[0];
+const aboutDoc = docs.find((doc) => doc.id === 'tentang-dokumentasi');
+const troubleshootingDoc = docs.find((doc) => doc.id === 'troubleshooting');
+const ticketDoc = docs.find((doc) => doc.id === 'layanan-bantuan-tiket');
+const startLabel = firstDoc?.id === 'pengenalan-velto-pos' ? 'Mulai dari pengenalan' : 'Mulai membaca';
+---
+
+<DocsLayout
+  title="Dokumentasi Velto POS"
+  description="Panduan lengkap Velto POS: registrasi dan langganan, setup awal, katalog produk, inventaris, transaksi kasir, shift, laporan keuangan, hingga tiket bantuan."
+  category="mulai"
+  mode="hub"
+  updated="2026-11-25"
+>
+  <p class="docs-hub__eyebrow">Panduan Pengguna</p>
+  <h1 class="docs-hub__title">Dokumentasi Velto POS</h1>
+  <p class="docs-hub__lede">
+    Panduan operasional untuk pemilik usaha, kasir, supervisor, manager, dan administrator toko. Setiap artikel
+    disusun dari manual pengguna Velto POS dan mengikuti label antarmuka aplikasi yang sebenarnya.
+  </p>
+
+  <div class="docs-hub__actions">
+    <button type="button" class="btn btn-primary" data-docs-search aria-haspopup="dialog">
+      Cari di dokumentasi
+      <span class="docs-kbd" aria-hidden="true">Ctrl K</span>
+    </button>
+    <a class="btn btn-secondary" href={firstDoc ? docPath(firstDoc.id) : '/docs/'}>{startLabel}</a>
+  </div>
+
+  <p class="docs-hub__meta">
+    <span>{totalDocs} artikel</span>
+    <span>{groups.length} kategori</span>
+    <span>Bahasa Indonesia</span>
+    <span>{lastUpdated ? `Diperbarui ${formatUpdated(lastUpdated)}` : 'Belum ada artikel'}</span>
+  </p>
+
+  <h2 class="docs-hub__section-title">Mulai dari sini</h2>
+  {startHere.length > 0 ? (
+    <ol class="docs-hub__steps">
+      {startHere.map(({ doc, blurb }) => (
+        <li>
+          <a href={docPath(doc.id)}>{doc.data.title}</a> — {blurb}
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p>Belum ada artikel yang dipublikasikan. Silakan periksa kembali setelah build berikutnya.</p>
+  )}
+
+  <h2 class="docs-hub__section-title" style="margin-top: 2.5rem;">Jelajahi kategori</h2>
+  {groups.length > 0 ? (
+    <div class="docs-hub__grid">
+      {groups.map(({ category, docs: categoryDocs }) => (
+        <section class="docs-hub__card" aria-labelledby={`hub-${category.id}`}>
+          <div class="docs-hub__card-top">
+            <h3 class="docs-hub__card-title" id={`hub-${category.id}`}>{category.title}</h3>
+            <span class="docs-hub__card-count">{categoryDocs.length}</span>
+          </div>
+          <p class="docs-hub__card-desc">{category.description}</p>
+          <ul class="docs-hub__card-links">
+            {categoryDocs.map((doc) => (
+              <li>
+                <a href={docPath(doc.id)}>{doc.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <div class="docs-hub__note">
+      Tidak ada kategori yang dapat ditampilkan karena belum ada artikel yang berhasil dimuat dari
+      <code>src/content/docs-pos/</code>.
+    </div>
+  )}
+
+  {aboutDoc && (
+    <div class="docs-hub__note">
+      <strong>Cakupan dokumentasi.</strong> Pusat dokumentasi ini membahas aplikasi Velto POS untuk pengguna toko:
+      registrasi dan langganan merchant, kasir, shift, produk, inventaris, pelanggan, pesanan, laporan, dan tiket
+      bantuan. Administrasi platform SaaS—pengelolaan tenant lintas perusahaan, paket platform, keuangan SaaS, dan
+      konfigurasi infrastruktur pusat—tidak dibahas di sini. Rincian batas cakupan ada pada
+      <a href={docPath(aboutDoc.id)}>Tentang Dokumentasi</a>.
+    </div>
+  )}
+
+  {troubleshootingDoc && ticketDoc && (
+    <>
+      <h2 class="docs-hub__section-title">Butuh bantuan lain?</h2>
+      <p>
+        Jika kendala Anda tidak tercakup dalam <a href={docPath(troubleshootingDoc.id)}>Troubleshooting</a>, buka
+        <a href={docPath(ticketDoc.id)}>Layanan Bantuan (Tiket)</a> dari dashboard toko atau hubungi tim
+        Velto melalui <a href="/company/contact/">halaman kontak</a>. Sertakan nama outlet, waktu kejadian, dan nomor
+        faktur agar penelusuran lebih cepat.
+      </p>
+    </>
+  )}
+</DocsLayout>

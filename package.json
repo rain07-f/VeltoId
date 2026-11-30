@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "verify:docs": "node scripts/verify-docs.mjs",
     "astro": "astro"
   },
   "dependencies": {

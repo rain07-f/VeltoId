@@ -1,0 +1,20 @@
+---
+interface Props {
+  categoryTitle: string;
+  title: string;
+}
+
+const { categoryTitle, title } = Astro.props;
+---
+
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="docs-breadcrumbs__list">
+    <li><a href="/docs/">Dokumentasi</a></li>
+    <li aria-hidden="true" class="docs-breadcrumbs__sep">/</li>
+    <li><a href="/docs/pos/">Velto POS</a></li>
+    <li aria-hidden="true" class="docs-breadcrumbs__sep">/</li>
+    <li><span class="docs-breadcrumbs__current">{categoryTitle}</span></li>
+    <li aria-hidden="true" class="docs-breadcrumbs__sep">/</li>
+    <li><span class="docs-breadcrumbs__current" aria-current="page">{title}</span></li>
+  </ol>
+</nav>

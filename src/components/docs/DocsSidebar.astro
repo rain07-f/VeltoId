@@ -1,0 +1,63 @@
+---
+import { docPath, type DocGroup } from '../../lib/docs';
+
+interface Props {
+  groups: DocGroup[];
+  currentSlug: string;
+}
+
+const { groups, currentSlug } = Astro.props;
+---
+
+<aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar aria-label="Navigasi dokumentasi">
+  <div class="docs-sidebar__mobile-head">
+    <p class="docs-sidebar__mobile-title">Dokumentasi Velto POS</p>
+    <button type="button" class="docs-sidebar__close" data-docs-close aria-label="Tutup navigasi">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <a class="docs-sidebar__home" href="/docs/pos/">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 3.5H13.5M2.5 8H13.5M2.5 12.5H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <span>Daftar Isi</span>
+  </a>
+
+  <nav class="docs-nav" aria-label="Artikel dokumentasi">
+    {groups.map(({ category, docs }) => {
+      const isActiveGroup = docs.some((doc) => doc.id === currentSlug);
+      return (
+        <details class="docs-group" open={isActiveGroup || !currentSlug}>
+          <summary class="docs-group__summary">
+            <span class="docs-group__title">{category.title}</span>
+            <span class="docs-group__count">{docs.length}</span>
+            <svg class="docs-group__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M4.5 2.5L8 6L4.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <ul class="docs-group__list">
+            {docs.map((doc) => (
+              <li>
+                <a
+                  class="docs-nav-link"
+                  href={docPath(doc.id)}
+                  aria-current={doc.id === currentSlug ? 'page' : undefined}
+                >
+                  {doc.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      );
+    })}
+  </nav>
+
+  <p class="docs-sidebar__note">
+    Disusun dari manual pengguna Velto POS v1.0.0 dan diverifikasi terhadap perilaku aplikasi.
+    <a href="/docs/pos/">Kembali ke ringkasan dokumentasi</a>.
+  </p>
+</aside>

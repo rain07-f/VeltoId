@@ -1,0 +1,311 @@
+---
+// Search UI. The index is generated at build time by /docs/search-index.json.
+---
+
+<dialog class="docs-search-dialog" id="docs-search-dialog" aria-labelledby="docs-search-title">
+  <h2 class="docs-sr-only" id="docs-search-title">Cari dokumentasi Velto POS</h2>
+  <div class="docs-search__form">
+    <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.6" />
+      <path d="M12 12L15.5 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+    <input
+      class="docs-search__input"
+      id="docs-search-input"
+      type="search"
+      placeholder="Cari fitur, menu, atau langkah…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="docs-search-results"
+      aria-describedby="docs-search-status"
+    />
+    <span class="docs-search__esc" aria-hidden="true">Esc</span>
+  </div>
+
+  <ul class="docs-search__results" id="docs-search-results" role="listbox" aria-label="Hasil pencarian"></ul>
+  <p class="docs-search__hint" id="docs-search-status" aria-live="polite">Ketik untuk mencari di seluruh artikel dokumentasi.</p>
+
+  <div class="docs-search__footer" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> pilih</span>
+    <span><kbd>Enter</kbd> buka</span>
+    <span><kbd>Esc</kbd> tutup</span>
+  </div>
+</dialog>
+
+<script>
+  interface SearchDoc {
+    id: string;
+    url: string;
+    title: string;
+    description: string;
+    category: string;
+    headings: string[];
+    keywords: string[];
+    text: string;
+  }
+
+  interface ScoredDoc {
+    doc: SearchDoc;
+    score: number;
+  }
+
+  const dialog = document.getElementById('docs-search-dialog') as HTMLDialogElement | null;
+  const input = document.getElementById('docs-search-input') as HTMLInputElement | null;
+  const list = document.getElementById('docs-search-results') as HTMLUListElement | null;
+  const status = document.getElementById('docs-search-status') as HTMLElement | null;
+
+  if (dialog && input && list && status) {
+    const searchDialog = dialog;
+    const searchInput = input;
+    const searchList = list;
+    const searchStatus = status;
+
+    let indexPromise: Promise<SearchDoc[]> | null = null;
+    let searchIndex: SearchDoc[] = [];
+    let currentResults: SearchDoc[] = [];
+    let activeIndex = -1;
+
+    const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    function loadIndex(): Promise<SearchDoc[]> {
+      if (!indexPromise) {
+        indexPromise = fetch('/docs/search-index.json')
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json() as Promise<{ docs: SearchDoc[] }>;
+          })
+          .then((payload) => payload.docs)
+          .catch((error) => {
+            indexPromise = null;
+            throw error;
+          });
+      }
+      return indexPromise;
+    }
+
+    function setStatus(message: string) {
+      searchStatus.textContent = message;
+    }
+
+    function clearList() {
+      searchList.replaceChildren();
+      currentResults = [];
+      activeIndex = -1;
+    }
+
+    function makeHighlighted(text: string, tokens: string[]): DocumentFragment {
+      const fragment = document.createDocumentFragment();
+      if (tokens.length === 0) {
+        fragment.append(document.createTextNode(text));
+        return fragment;
+      }
+      const pattern = new RegExp(`(${tokens.map(escapeRegExp).join('|')})`, 'gi');
+      let lastIndex = 0;
+      for (const match of text.matchAll(pattern)) {
+        const position = match.index ?? 0;
+        if (position > lastIndex) fragment.append(document.createTextNode(text.slice(lastIndex, position)));
+        const mark = document.createElement('mark');
+        mark.textContent = match[0];
+        fragment.append(mark);
+        lastIndex = position + match[0].length;
+      }
+      if (lastIndex < text.length) fragment.append(document.createTextNode(text.slice(lastIndex)));
+      return fragment;
+    }
+
+    function snippetFor(doc: SearchDoc, tokens: string[]): string {
+      const normalizedText = normalize(doc.text);
+      let position = -1;
+      for (const token of tokens) {
+        position = normalizedText.indexOf(token);
+        if (position !== -1) break;
+      }
+      if (position === -1) return doc.description;
+      const start = Math.max(0, position - 55);
+      const end = Math.min(doc.text.length, position + 115);
+      const prefix = start > 0 ? '…' : '';
+      const suffix = end < doc.text.length ? '…' : '';
+      return `${prefix}${doc.text.slice(start, end).trim()}${suffix}`;
+    }
+
+    function highlightActive() {
+      const options = searchList.querySelectorAll<HTMLAnchorElement>('.docs-search__result');
+      options.forEach((option, index) => {
+        const isActive = index === activeIndex;
+        option.classList.toggle('is-active', isActive);
+        option.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          searchInput.setAttribute('aria-activedescendant', option.id);
+          option.scrollIntoView({ block: 'nearest' });
+        }
+      });
+      if (activeIndex === -1) searchInput.removeAttribute('aria-activedescendant');
+    }
+
+    function render(query: string) {
+      clearList();
+      const tokens = normalize(query).split(/\s+/).filter((token) => token.length > 1);
+      if (tokens.length === 0) {
+        setStatus('Ketik untuk mencari di seluruh artikel dokumentasi.');
+        return;
+      }
+
+      const scored: ScoredDoc[] = [];
+      for (const doc of searchIndex) {
+        const title = normalize(doc.title);
+        const description = normalize(doc.description);
+        const headings = normalize(doc.headings.join(' '));
+        const keywords = normalize(doc.keywords.join(' '));
+        const body = normalize(doc.text);
+        let score = 0;
+        let matchedAll = true;
+
+        for (const token of tokens) {
+          let tokenScore = 0;
+          if (title === token) tokenScore += 120;
+          else if (title.startsWith(token)) tokenScore += 70;
+          else if (title.includes(token)) tokenScore += 55;
+          if (keywords.includes(token)) tokenScore += 30;
+          if (headings.includes(token)) tokenScore += 18;
+          if (description.includes(token)) tokenScore += 14;
+          const bodyMatches = body.split(token).length - 1;
+          if (bodyMatches > 0) tokenScore += Math.min(12, 3 + bodyMatches);
+          if (tokenScore === 0) matchedAll = false;
+          score += tokenScore;
+        }
+
+        if (matchedAll && score > 0) scored.push({ doc, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title, 'id'));
+
+      if (scored.length === 0) {
+        setStatus(`Tidak ada hasil untuk “${query}”. Coba kata kunci lain, misalnya “shift”, “refund”, atau “struk”.`);
+        return;
+      }
+
+      const top = scored.slice(0, 8);
+      top.forEach(({ doc }, index) => {
+        const item = document.createElement('li');
+        item.setAttribute('role', 'presentation');
+
+        const link = document.createElement('a');
+        link.className = 'docs-search__result';
+        link.href = doc.url;
+        link.setAttribute('role', 'option');
+        link.id = `docs-search-option-${index}`;
+
+        const meta = document.createElement('span');
+        meta.className = 'docs-search__result-meta';
+        meta.textContent = doc.category;
+
+        const title = document.createElement('span');
+        title.className = 'docs-search__result-title';
+        title.append(makeHighlighted(doc.title, tokens));
+
+        const snippet = document.createElement('span');
+        snippet.className = 'docs-search__result-snippet';
+        snippet.append(makeHighlighted(snippetFor(doc, tokens), tokens));
+
+        link.append(title, meta, snippet);
+        item.append(link);
+        searchList.append(item);
+      });
+
+      currentResults = top.map((entry) => entry.doc);
+      activeIndex = 0;
+      highlightActive();
+      setStatus(`${scored.length} artikel ditemukan. Gunakan panah atas/bawah untuk memilih.`);
+    }
+
+    function moveActive(delta: number) {
+      if (currentResults.length === 0) return;
+      activeIndex = (activeIndex + delta + currentResults.length) % currentResults.length;
+      highlightActive();
+    }
+
+    function openSearch() {
+      if (searchDialog.open) {
+        searchInput.focus();
+        return;
+      }
+      searchDialog.showModal();
+      searchInput.value = '';
+      clearList();
+      setStatus('Memuat indeks pencarian…');
+      document.body.classList.add('is-locked');
+      loadIndex()
+        .then((docs) => {
+          searchIndex = docs;
+          setStatus('Ketik untuk mencari di seluruh artikel dokumentasi.');
+          searchInput.focus();
+        })
+        .catch(() => {
+          setStatus('Indeks pencarian tidak dapat dimuat. Muat ulang halaman lalu coba lagi.');
+        });
+    }
+
+    searchDialog.addEventListener('close', () => {
+      document.body.classList.remove('is-locked');
+    });
+
+    // Clicking the backdrop targets the dialog element itself.
+    searchDialog.addEventListener('click', (event) => {
+      if (event.target === searchDialog) searchDialog.close();
+    });
+
+    searchInput.addEventListener('input', () => {
+      if (searchIndex.length === 0) {
+        loadIndex()
+          .then((docs) => {
+            searchIndex = docs;
+            render(searchInput.value);
+          })
+          .catch(() => setStatus('Indeks pencarian tidak dapat dimuat.'));
+        return;
+      }
+      render(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        moveActive(1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        moveActive(-1);
+      } else if (event.key === 'Enter') {
+        const target = currentResults[activeIndex];
+        if (target) {
+          event.preventDefault();
+          window.location.href = target.url;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const isShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+      if (isShortcut) {
+        event.preventDefault();
+        openSearch();
+        return;
+      }
+      if (event.key === '/' && !searchDialog.open) {
+        const tag = (event.target as HTMLElement | null)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        event.preventDefault();
+        openSearch();
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-docs-search]').forEach((trigger) => {
+      trigger.addEventListener('click', () => openSearch());
+    });
+  }
+</script>

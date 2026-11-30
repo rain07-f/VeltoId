@@ -1,0 +1,370 @@
+---
+import type { MarkdownHeading } from 'astro';
+import SEOHead from '../components/SEOHead.astro';
+import DocsSidebar from '../components/docs/DocsSidebar.astro';
+import DocsToc from '../components/docs/DocsToc.astro';
+import DocsBreadcrumbs from '../components/docs/DocsBreadcrumbs.astro';
+import DocsPager from '../components/docs/DocsPager.astro';
+import DocsSearch from '../components/docs/DocsSearch.astro';
+import {
+  docPath,
+  getDocGroups,
+  getCategory,
+  formatUpdated,
+  readingMinutes,
+  type DocCategoryId,
+  type DocEntry,
+} from '../lib/docs';
+import '../styles/docs.css';
+
+interface Props {
+  title: string;
+  description: string;
+  category: DocCategoryId;
+  slug?: string;
+  mode?: 'article' | 'hub';
+  updated: string;
+  headings?: MarkdownHeading[];
+  body?: string;
+  related?: string[];
+  keywords?: string[];
+}
+
+const {
+  title,
+  description,
+  category,
+  slug = '',
+  mode = 'article',
+  updated,
+  headings = [],
+  body = '',
+  related = [],
+  keywords = [],
+} = Astro.props;
+
+const groups = await getDocGroups();
+const docs = groups.flatMap((group) => group.docs);
+const activeCategory = getCategory(category);
+const position = docs.findIndex((doc) => doc.id === slug);
+const previous = position > 0 ? docs[position - 1] ?? null : null;
+const next = position >= 0 && position < docs.length - 1 ? docs[position + 1] ?? null : null;
+const relatedDocs = related
+  .map((id) => docs.find((doc) => doc.id === id))
+  .filter((doc): doc is DocEntry => Boolean(doc));
+
+const canonical = new URL(Astro.url.pathname, 'https://velto.id').href;
+const minutes = readingMinutes(body);
+
+const breadcrumbData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Dokumentasi', item: 'https://velto.id/docs/' },
+    { '@type': 'ListItem', position: 2, name: 'Velto POS', item: 'https://velto.id/docs/pos/' },
+    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+  ],
+};
+
+const articleData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  inLanguage: 'id-ID',
+  dateModified: updated,
+  mainEntityOfPage: canonical,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Velto — Dokumentasi Velto POS',
+    url: 'https://velto.id/docs/pos/',
+  },
+  keywords: keywords.join(', '),
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <SEOHead
+      title={mode === 'hub' ? title : `${title} — Dokumentasi Velto POS`}
+      description={description}
+      canonicalURL={canonical}
+      ogType="article"
+      articleMeta={{ modifiedTime: updated, tags: keywords }}
+    />
+    {mode === 'article' && (
+      <>
+        <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
+        <script type="application/ld+json" set:html={JSON.stringify(articleData)} />
+      </>
+    )}
+  </head>
+  <body class="docs-body">
+    <a class="docs-skip-link" href="#doc-content">Lewati ke konten</a>
+
+    <header class="docs-topbar" role="banner">
+      <div class="docs-topbar__inner">
+        <a class="docs-brand" href="/" aria-label="Velto — kembali ke situs utama">
+          <svg viewBox="0 0 18 21" fill="none" aria-hidden="true">
+            <path d="M0 4H5.2L9 14.8L12.8 4H18L11.4 21H6.6L0 4Z" fill="#245BE8" />
+          </svg>
+          <span class="docs-brand__word">VELTO<span>.ID</span></span>
+        </a>
+
+        <span class="docs-brand-divider" aria-hidden="true"></span>
+
+        <a class="docs-product" href="/docs/pos/">
+          <span>Dokumentasi</span>
+          <strong>Velto POS</strong>
+        </a>
+
+        <div class="docs-topbar__actions">
+          <button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog">
+            <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12 12L15.5 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="docs-search-btn__label">Cari dokumentasi</span>
+            <span class="docs-kbd" aria-hidden="true">Ctrl K</span>
+          </button>
+
+          <a class="docs-back-link" href="/">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M9 2.5L4.5 7L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Kembali ke velto.id
+          </a>
+
+          <button
+            type="button"
+            class="docs-menu-toggle"
+            data-docs-menu
+            aria-controls="docs-sidebar"
+            aria-expanded="false"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <div class="docs-shell__inner">
+        <DocsSidebar groups={groups} currentSlug={slug} />
+
+        <main class={mode === 'hub' ? 'docs-main docs-main--hub' : 'docs-main'} id="main-content">
+          {mode === 'article' ? (
+            <>
+              <DocsBreadcrumbs categoryTitle={activeCategory.title} title={title} />
+
+          <article aria-labelledby="doc-title">
+            <header class="doc-header">
+              <p class="doc-eyebrow">{activeCategory.title}</p>
+              <h1 class="doc-title" id="doc-title">{title}</h1>
+              <p class="doc-lede">{description}</p>
+              <div class="doc-meta">
+                <span class="doc-meta__item">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                    <path d="M1.75 5.75H12.25M4.75 1.5V3.75M9.25 1.5V3.75" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                  Diperbarui {formatUpdated(updated)}
+                </span>
+                <span class="doc-meta__dot" aria-hidden="true"></span>
+                <span class="doc-meta__item">± {minutes} menit baca</span>
+              </div>
+            </header>
+
+            <DocsToc headings={headings} variant="mobile" />
+
+            <div class="doc-content" id="doc-content">
+              <slot />
+            </div>
+
+            <footer class="doc-footer">
+              {relatedDocs.length > 0 && (
+                <section class="doc-related" aria-labelledby="related-title">
+                  <h2 class="doc-related__title" id="related-title">Artikel terkait</h2>
+                  <div class="doc-related__grid">
+                    {relatedDocs.map((doc) => (
+                      <a class="doc-related__card" href={docPath(doc.id)}>
+                        <strong>{doc.data.title}</strong>
+                        <span>{doc.data.description}</span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <DocsPager
+                previous={previous ? { id: previous.id, title: previous.data.title } : null}
+                next={next ? { id: next.id, title: next.data.title } : null}
+              />
+
+              <p class="doc-source">
+                <strong>Acuan konten:</strong> Manual Pengguna Velto POS v1.0.0. Bila tampilan aplikasi berbeda
+                dari panduan ini, gunakan versi aplikasi yang sedang Anda pakai sebagai acuan dan laporkan
+                perbedaannya ke tim Velto.
+              </p>
+            </footer>
+          </article>
+            </>
+          ) : (
+            <div class="docs-hub" id="doc-content">
+              <slot />
+            </div>
+          )}
+        </main>
+
+        {mode === 'article' && <DocsToc headings={headings} variant="desktop" />}
+      </div>
+    </div>
+
+    <footer class="docs-footer">
+      <div class="docs-footer__inner">
+        <p>Dokumentasi Velto POS — disusun untuk operator kasir, supervisor, dan administrator toko.</p>
+        <div class="docs-footer__links">
+          <a href="/docs/pos/">Ringkasan Dokumentasi</a>
+          <a href="/products/pos/">Halaman Produk</a>
+          <a href="/company/contact/">Hubungi Velto</a>
+          <a href="/">velto.id</a>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="docs-overlay" data-docs-overlay aria-label="Tutup navigasi" tabindex="-1"></button>
+
+    <DocsSearch />
+
+    <dialog class="docs-lightbox" id="docs-lightbox" aria-label="Pratinjau gambar">
+      <button type="button" class="docs-lightbox__close" data-lightbox-close aria-label="Tutup pratinjau">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <img id="docs-lightbox-img" alt="" />
+      <p class="docs-lightbox__caption" id="docs-lightbox-caption"></p>
+    </dialog>
+
+    <script>
+      // ── Mobile sidebar drawer ────────────────────────────────
+      const sidebar = document.querySelector<HTMLElement>('[data-docs-sidebar]');
+      const menuToggle = document.querySelector<HTMLButtonElement>('[data-docs-menu]');
+      const overlay = document.querySelector<HTMLElement>('[data-docs-overlay]');
+      const closeButton = document.querySelector<HTMLButtonElement>('[data-docs-close]');
+
+      function setDrawer(open: boolean) {
+        if (!sidebar || !menuToggle || !overlay) return;
+        sidebar.classList.toggle('is-open', open);
+        overlay.classList.toggle('is-visible', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('is-locked', open);
+        if (open) closeButton?.focus();
+        else menuToggle.focus();
+      }
+
+      menuToggle?.addEventListener('click', () => {
+        setDrawer(menuToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      overlay?.addEventListener('click', () => setDrawer(false));
+      closeButton?.addEventListener('click', () => setDrawer(false));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar?.classList.contains('is-open')) setDrawer(false);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1000 && sidebar?.classList.contains('is-open')) setDrawer(false);
+      });
+
+      sidebar?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1000) setDrawer(false);
+        });
+      });
+
+      // Preserve the sidebar scroll position between page loads.
+      if (sidebar) {
+        const key = 'velto-docs-sidebar-scroll';
+        const stored = Number(sessionStorage.getItem(key) ?? '0');
+        if (Number.isFinite(stored) && stored > 0) sidebar.scrollTop = stored;
+        sidebar.addEventListener(
+          'scroll',
+          () => sessionStorage.setItem(key, String(sidebar.scrollTop)),
+          { passive: true }
+        );
+      }
+
+      // ── Active heading in the table of contents ──────────────
+      const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.docs-toc__item a'));
+      const tocTargets = tocLinks
+        .map((link) => {
+          const id = decodeURIComponent(link.hash.replace('#', ''));
+          const heading = document.getElementById(id);
+          return heading ? { link, heading } : null;
+        })
+        .filter((entry): entry is { link: HTMLAnchorElement; heading: HTMLElement } => Boolean(entry));
+
+      if (tocTargets.length > 0 && 'IntersectionObserver' in window) {
+        const visible = new Set<string>();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) visible.add(entry.target.id);
+              else visible.delete(entry.target.id);
+            }
+            const first = tocTargets.find((target) => visible.has(target.heading.id));
+            tocLinks.forEach((link) => link.classList.remove('is-active'));
+            if (first) {
+              tocTargets
+                .filter((target) => target.heading.id === first.heading.id)
+                .forEach((target) => target.link.classList.add('is-active'));
+            }
+          },
+          { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+        );
+        tocTargets.forEach((target) => observer.observe(target.heading));
+      }
+
+      // ── Screenshot lightbox ──────────────────────────────────
+      const lightbox = document.getElementById('docs-lightbox') as HTMLDialogElement | null;
+      const lightboxImage = document.getElementById('docs-lightbox-img') as HTMLImageElement | null;
+      const lightboxCaption = document.getElementById('docs-lightbox-caption') as HTMLElement | null;
+      const lightboxClose = document.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+      function openLightbox(image: HTMLImageElement) {
+        if (!lightbox || !lightboxImage || !lightboxCaption) return;
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        const caption = image.closest('figure')?.querySelector('figcaption')?.textContent ?? image.alt;
+        lightboxCaption.textContent = caption;
+        lightbox.showModal();
+      }
+
+      document.querySelectorAll<HTMLImageElement>('.doc-content img[data-zoom]').forEach((image) => {
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        image.setAttribute('aria-label', `Perbesar gambar: ${image.alt}`);
+        image.addEventListener('click', () => openLightbox(image));
+        image.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openLightbox(image);
+          }
+        });
+      });
+
+      lightboxClose?.addEventListener('click', () => lightbox?.close());
+      lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox?.addEventListener('close', () => {
+        if (lightboxImage) lightboxImage.removeAttribute('src');
+      });
+    </script>
+  </body>
+</html>
